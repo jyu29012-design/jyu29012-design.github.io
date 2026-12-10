@@ -1,0 +1,654 @@
+{
+  "layout": {
+    "--portfolio-paper": "#ffffff",
+    "--portfolio-ink": "#11110f",
+    "--portfolio-link-color": "#444444",
+    "--portfolio-rule-color": "#444444",
+    "--portfolio-left-width": "34%",
+    "--portfolio-text-size": "14px",
+    "--portfolio-gap": "10px",
+    "--portfolio-media-ratio": "16 / 9",
+    "--portfolio-name-font": "Monument Grotesk Mono Variable",
+    "--portfolio-name-size": "60px",
+    "--portfolio-left-font": "Monument Grotesk Mono Variable",
+    "--portfolio-extra-gap": "26px",
+    "--portfolio-info-gap": "24px",
+    "--portfolio-left-size": "12px",
+    "--portfolio-col-number": "6%",
+    "--portfolio-col-title": "45%",
+    "--portfolio-col-type": "36%",
+    "--portfolio-row-height": "26px",
+    "--portfolio-row-padding": "6px",
+    "--portfolio-heading-height": "40px",
+    "--portfolio-line-width": "1px",
+    "--portfolio-double-line": "5px",
+    "--portfolio-highlight": "#0034e0",
+    "--portfolio-number-visibility": "visible",
+    "--portfolio-image-fit": "cover",
+    "--portfolio-image-width": "100%",
+    "--portfolio-image-gap": "1px",
+    "--portfolio-project-gap": "45px",
+    "--portfolio-description-size": "12px",
+    "--portfolio-description-leading": "1.2",
+    "--portfolio-description-gap": "10px",
+    "--portfolio-description-width": "100%",
+    "--portfolio-description-align": "left",
+    "--portfolio-description-font": "Monument Grotesk Mono Variable",
+    "--portfolio-page-padding": "5px",
+    "--portfolio-column-gap": "5px",
+    "--portfolio-link-line-color": "#bababa"
+  },
+  "projects": [
+    {
+      "id": "1",
+      "number": "1",
+      "title": "Soft Identity",
+      "year": "2026",
+      "indexType": " Installation",
+      "type": "Installation / DIgital experience",
+      "description": "Soft Identity explores how technology turns a voice into an imagined representation of a person, questioning the biases embedded in machine listening. Vocal features become shapes, textures and facial components, assembled into an interactive collage portrait.",
+      "image": "/uploads/912c6c25-8568-4611-885c-cafaf788bed7.jpg",
+      "alt": "5.jpg",
+      "width": 1920,
+      "height": 1080,
+      "images": [
+        {
+          "src": "/uploads/912c6c25-8568-4611-885c-cafaf788bed7.jpg",
+          "kind": "image",
+          "alt": "5.jpg",
+          "width": 1920,
+          "height": 1080
+        }
+      ],
+      "detailImages": [
+        {
+          "src": "/uploads/56b805e3-33fe-4d7c-8d2d-de25f56f310a.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/12aa915b-2e81-4c1f-a59b-804c5157273a.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "displayWidth": 100,
+          "placement": "left"
+        },
+        {
+          "src": "/uploads/384416c0-6d4f-4e28-8e5c-fded0c36a3f4.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "displayWidth": 100
+        },
+        {
+          "src": "/uploads/f9e6ab80-d4dd-4c5e-9067-d354bb4ee104.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "displayWidth": 100
+        },
+        {
+          "src": "/uploads/5c510420-869f-4f06-9357-3d7686d677b2.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "displayWidth": 100
+        },
+        {
+          "src": "/uploads/8f546c28-7948-41b3-bff4-d72f801508f8.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "displayWidth": 100
+        },
+        {
+          "src": "/uploads/56d4c12a-391a-4fce-abe6-ce35849fbc3c.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/uploads/d9bf151e-1344-46b2-af64-e8f258bb7c62.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/uploads/09b1e0f8-0e00-4afb-9d1a-ff386f129681.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/uploads/41b01b2e-fd2c-406f-82b8-f0193eef56fa.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/uploads/b0a36b14-8f20-4a36-871c-aa16b3be5c39.mp4",
+          "kind": "video",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/912c6c25-8568-4611-885c-cafaf788bed7.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        }
+      ],
+      "detailStyle": {
+        "--portfolio-detail-body-width": "100%",
+        "--portfolio-detail-title-size": "16px",
+        "--portfolio-detail-meta-size": "10px",
+        "--portfolio-detail-meta-gap": "0px",
+        "--portfolio-detail-body-gap": "20px",
+        "--portfolio-detail-body-leading": "1.2"
+      },
+      "detailDescription": "Soft Identity explores how technology turns a voice into an imagined representation of a person. A voice is complex and fluid, shaped by language, physical condition and the environment in which it is heard. While a system can only capture selected features from a recording. When a machine listens, the voice becomes evidence, and old prejudices come back as data, measurements and \"science\".\n\nThe project turns this process into a interactive experience. Vocal features are translated into shapes, textures, and facial components, then assembled into a collage portrait. "
+    },
+    {
+      "id": "resonant-field",
+      "number": "2",
+      "title": "Resonant Field",
+      "indexType": "INSTALLATION",
+      "type": "INTERACTIVE INSTALLATION / SOUND",
+      "year": "2026",
+      "image": "/images/resonant-field-hero.png",
+      "alt": "Resonant Field sound installation with Helmholtz resonators and translucent tubing",
+      "width": 1920,
+      "height": 1080,
+      "description": "Resonant Field is a sound installation exploring Helmholtz resonance and beat-frequency phenomena. Through frequency alignment and interference, it makes order, instability and harmony perceptible as a spatial experience.",
+      "images": [
+        {
+          "src": "/images/resonant-field-hero.png",
+          "alt": "Resonant Field sound installation with Helmholtz resonators and translucent tubing",
+          "width": 1672,
+          "height": 941,
+          "kind": "image"
+        },
+        {
+          "src": "/images/resonant-field-detail.jpg",
+          "alt": "Close view of Resonant Field's rotating acrylic platform and spherical resonators",
+          "width": 1672,
+          "height": 941,
+          "kind": "image"
+        },
+        {
+          "src": "/images/resonant-field-diagram.png",
+          "alt": "Technical line drawing of the Resonant Field installation system",
+          "width": 1672,
+          "height": 941,
+          "kind": "image"
+        }
+      ],
+      "detailImages": [
+        {
+          "src": "/images/resonant-field-detail.jpg",
+          "alt": "",
+          "width": 1672,
+          "height": 941,
+          "kind": "image",
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/cce524c6-51a5-41ed-aab4-500ad79705e1.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "left",
+          "displayWidth": 100
+        },
+        {
+          "src": "/uploads/3882cc56-840f-48a2-b082-e79ecc4af91e.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "displayWidth": 100
+        },
+        {
+          "src": "/uploads/c101c1cb-c630-447d-a23c-1f8e38b793af.mp4",
+          "kind": "video",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/2c48941b-4ea4-4488-b7a0-ad704d7f4cd1.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/uploads/8bc68de8-a52f-4a5c-b07f-0e6f4e2d0042.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "left"
+        },
+        {
+          "src": "/uploads/cc5a1078-cacd-42d2-af06-f76e30c8cdb8.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/uploads/cb873601-6738-433e-8b2a-be8c3b621e7e.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/uploads/342eeeab-100b-4bc7-82b6-ec021f8cc460.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "displayWidth": 100
+        },
+        {
+          "src": "/uploads/22525d37-7200-4399-b052-671e15481133.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/uploads/08fda3b1-8c3b-47fe-a51f-a9c1e52112ba.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/uploads/0a33cc57-f591-44a1-b687-6b37856f4fa1.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080
+        },
+        {
+          "src": "/images/resonant-field-hero.png",
+          "alt": "",
+          "width": 1672,
+          "height": 941,
+          "kind": "image",
+          "placement": "full"
+        }
+      ],
+      "detailStyle": {
+        "--portfolio-detail-title-size": "16px",
+        "--portfolio-detail-meta-size": "10px",
+        "--portfolio-detail-body-gap": "20px"
+      },
+      "detailDescription": "Resonant Field is a sound installation using Helmholtz resonators and beat-frequency phenomena, where acoustic resonance operates as a spatial and structural principle through which order, instability, and harmony become perceptible, generating a speculative system of language based on frequency alignment and interference."
+    },
+    {
+      "id": "domestication",
+      "number": "3",
+      "title": "Domestication",
+      "indexType": "FINE ART",
+      "type": "FINE ART / SURREALISM",
+      "year": "2025",
+      "image": "/images/domestication-hero.jpg",
+      "alt": "Domestication, a surreal figure arched on a forest floor with glass spheres arranged along the body",
+      "width": 1920,
+      "height": 1080,
+      "description": "Domestication explores how technology, capital and social norms reshape bodies, spaces and nature. It questions whether apparent progress expands our freedom or produces new forms of control.",
+      "images": [
+        {
+          "src": "/images/domestication-hero.jpg",
+          "alt": "Domestication, a surreal figure arched on a forest floor with glass spheres arranged along the body",
+          "width": 1920,
+          "height": 1080,
+          "kind": "image"
+        }
+      ],
+      "detailImages": [
+        {
+          "src": "/uploads/ded7be2f-1280-437e-9755-251815b59f49.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/56e96741-85d0-4920-bec7-9c4ea11be79c.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/7a78cea9-ecc2-40d8-8446-baf49a854138.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/ae2ac6af-1955-44f4-bb52-e0113e0a32fc.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/ddcc1280-20b6-4adc-adc2-11b723d335d5.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/466486c5-e596-4967-b729-5d8e4b121850.png",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        }
+      ],
+      "detailDescription": "In modern society, domestication is no longer confined to animals and plants—it permeates every corner of our lives. Whether it's the shaping of our bodies, the restructuring of space, or the remaking of nature, all of these processes unfold under the deep control of technology, capital, and social logic. \n\nFrom facial contours to body shape, from spatial symbols to socialized plants, these changes may appear as progress, yet they conceal violence and deprivation. Beneath these facades, vitality and freedom are quietly stripped away, and every shift in body and mind aligns with a preset standard—an \"artificial nature\" that has lost its self-regulation. \n\nAre we truly steering the course of evolution, or have we lost ourselves in a new form of \"domestication\"?",
+      "detailStyle": {
+        "--portfolio-detail-title-size": "16px",
+        "--portfolio-detail-meta-size": "10px",
+        "--portfolio-detail-body-gap": "20px"
+      }
+    },
+    {
+      "id": "fanakalo-embodied",
+      "number": "4",
+      "title": "Fanakalo: Embodied",
+      "indexType": "SPATIAL",
+      "type": "SPATIAL / SPECULATIVE DESIGN",
+      "year": "2025",
+      "image": "/images/fanakalo-embodied-hero.jpg",
+      "alt": "Fanakalo: Embodied, a speculative spatial environment connecting bodies, dance, rock and architecture",
+      "width": 1920,
+      "height": 1080,
+      "description": "Fanakalo: Embodied explores how the language of work contributes to bodily alienation in mining environments. The project reconnects the body, architecture and dance to recover a sense of space and agency.",
+      "images": [
+        {
+          "src": "/images/fanakalo-embodied-hero.jpg",
+          "alt": "Fanakalo: Embodied, a speculative spatial environment connecting bodies, dance, rock and architecture",
+          "width": 1920,
+          "height": 1080,
+          "kind": "image"
+        }
+      ],
+      "detailImages": [
+        {
+          "src": "/uploads/3f710282-e9fc-4307-9036-a3df4109abf8.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/f933e627-2b67-40b9-8d92-4479f151dcf2.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/32bee8af-45cc-4541-82a2-7e4bef837393.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "displayWidth": 100,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/abf4ad5b-ded1-4768-8a50-dbe9fbea242a.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/aed89405-5ea5-4fb1-882b-afb9b8063792.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/47e066b7-0a76-4a0b-885d-969f37d381b4.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        }
+      ],
+      "detailStyle": {
+        "--portfolio-detail-title-size": "16px",
+        "--portfolio-detail-meta-size": "10px",
+        "--portfolio-detail-body-gap": "20px"
+      },
+      "detailDescription": "This design takes the perspective of the body to explore how the language of work—Fanakalo—exacerbates bodily alienation. In the miner's environment, the body is often treated as a mechanized tool, gradually losing its sense of space and agency.\n\nTherefore, this design seeks to reestablish a deep connection between the body, architecture, and dance, exploring the interplay among these elements."
+    },
+    {
+      "id": "the-dunes",
+      "number": "5",
+      "title": "The Dunes",
+      "indexType": "LANDSCAPE",
+      "type": "LANDSCAPE DESIGN",
+      "year": "2024",
+      "image": "/images/the-dunes-hero.jpg",
+      "alt": "Winter landscape proposal for The Dunes with restored wetlands, sheep and a walking route",
+      "width": 1920,
+      "height": 1080,
+      "description": "The Dunes proposes ecological restoration at Foveran Links, restoring native vegetation and the landscape’s self-regulating processes. Through participatory design and residents’ stories, it seeks to help both the dunes and their community reclaim vitality and agency.",
+      "images": [
+        {
+          "src": "/images/the-dunes-hero.jpg",
+          "alt": "Winter landscape proposal for The Dunes with restored wetlands, sheep and a walking route",
+          "width": 3000,
+          "height": 2122,
+          "kind": "image"
+        },
+        {
+          "src": "/images/the-dunes-terrain-analysis.jpg",
+          "alt": "Terrain formation, wind direction and wind speed analysis for The Dunes",
+          "width": 2400,
+          "height": 1698,
+          "kind": "image"
+        },
+        {
+          "src": "/images/the-dunes-strategy.jpg",
+          "alt": "The Dunes overall landscape plan, terrain uses and sand-dune succession strategy",
+          "width": 2400,
+          "height": 1698,
+          "kind": "image"
+        }
+      ],
+      "detailImages": [
+        {
+          "src": "/uploads/070cf2f5-ac57-4b6b-801f-ce2f50a067a1.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/f899465c-0ef1-4ad4-aa14-c681f50ccbfb.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/88a8e4c2-29cb-41ff-9f73-6e753e2c2ccd.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/d55962c8-61f5-4e0c-bc39-657f5a2bc27d.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/f2a9db59-4836-46cc-b192-150faefe9c29.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/37345fcf-3927-488f-a0f0-90ff7edba452.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full",
+          "displayWidth": 100
+        }
+      ],
+      "detailStyle": {
+        "--portfolio-detail-title-size": "16px",
+        "--portfolio-detail-meta-size": "10px",
+        "--portfolio-detail-body-gap": "20px"
+      },
+      "detailDescription": "Foveran Links was once a rare, untamed wilderness in the UK, shaped by the forces of nature. However, it has been transformed into what is now hailed as \"the greatest golf course in the world,\" erasing the dynamic, shifting landscape and disrupting the local community. This project aims to restore the dunes' natural vitality through ecological restoration—reintroducing native plants, adjusting soil and water conditions, and allowing the dunes to regain their self-regulating flow.\n\nAt the same time, the project seeks to empower the community whose voices have been silenced by development. By integrating the residents' personal stories and memories, the design acknowledges the emotional and social scars left behind. Through participatory design, the community will be invited to engage in the restoration process, reclaiming a sense of ownership and agency over their environment. This project is not just about restoring nature, but about giving voice to the people who belong to it, allowing both land and community to heal and thrive together."
+    },
+    {
+      "id": "indian-fisheries-center",
+      "number": "6",
+      "title": "Indian Fisheries Center",
+      "indexType": "ARCHITECTURE",
+      "type": "ARCHITECTURE / COMMUNITY BUILDING",
+      "year": "2023",
+      "image": "/images/indian-fisheries-center-hero.jpg",
+      "alt": "Indian Fisheries Center architectural strategy and phased community-building proposal",
+      "width": 1920,
+      "height": 1080,
+      "description": "Indian Fisheries Center proposes a community fishing center at Indianola Bay to support Indigenous economic development and cultural continuity. Facilities for canoe fishing, processing and trade aim to strengthen livelihoods and support the gradual reclamation of land.",
+      "images": [
+        {
+          "src": "/images/indian-fisheries-center-hero.jpg",
+          "alt": "Indian Fisheries Center architectural strategy and phased community-building proposal",
+          "width": 3000,
+          "height": 1923,
+          "kind": "image"
+        },
+        {
+          "src": "/images/indian-fisheries-section.jpg",
+          "alt": "Sectional perspective of the Indian Fisheries Center showing community, processing and waterfront spaces",
+          "width": 2400,
+          "height": 1443,
+          "kind": "image"
+        },
+        {
+          "src": "/images/indian-fisheries-site-plan.jpg",
+          "alt": "Site plan of the Indian Fisheries Center, docks and waterfront routes",
+          "width": 2400,
+          "height": 1665,
+          "kind": "image"
+        }
+      ],
+      "detailImages": [
+        {
+          "src": "/uploads/01f69d81-7f49-412a-ad95-2690ce459d6d.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/bb41b0ba-56cf-4e3f-bc64-ca7a41c6f969.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/bfc257bf-5d54-4ba1-93fb-676de8ba703f.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/39d38d5b-5761-4af8-ad7e-db487f8d7f0c.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        },
+        {
+          "src": "/uploads/aac3cab4-2118-44f4-8731-7f3781409840.jpg",
+          "kind": "image",
+          "alt": "",
+          "width": 1920,
+          "height": 1080,
+          "placement": "full"
+        }
+      ],
+      "detailStyle": {
+        "--portfolio-detail-title-size": "16px",
+        "--portfolio-detail-meta-size": "10px",
+        "--portfolio-detail-body-gap": "20px"
+      },
+      "detailDescription": "The beach at Indianola was once home to the Suquamish tribe, but today the Aboriginal reservation is occupied and used by non-Indigenous people, forcing Indigenous people off the land that should be theirs.\n\nGiven the current low level of Aboriginal land occupation and the rich fishing resources of Indianola Bay, the project aims to establish a fishing center for Aboriginal economic development and cultural promotion in this area, restoring their traditional fishing industry with canoes, providing facilities for fishing, processing and marketing their products, providing opportunities for Aboriginal trade equity, and helping Aboriginal people to accumulate assets and gradually reclaim their land."
+    }
+  ],
+  "profile": {
+    "name": "YUJIN.",
+    "info": "INTERACTIVE INSTALLATION/\nDIGITAL EXPERIENCE/\nSPATIAL DESIGN/\n",
+    "email": "jyu29012@gmail.com",
+    "extra": "SELECTED WORKS — 2023–2026",
+    "linkLabel": "CV / INFORMATION",
+    "linkUrl": "/resume"
+  }
+}

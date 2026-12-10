@@ -1,0 +1,731 @@
+.desktop-landing {
+  --desktop-blue: #79aee4;
+  --desktop-blue-deep: #6ca3dc;
+  --desktop-ink: #171717;
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  color: var(--desktop-ink);
+  background: var(--desktop-blue);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  line-height: 1.25;
+  -webkit-font-smoothing: antialiased;
+}
+
+.desktop-landing *,
+.desktop-landing *::before,
+.desktop-landing *::after {
+  box-sizing: border-box;
+}
+
+.desktop-landing a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.desktop-menubar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  height: 24px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 13px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.16);
+  background: rgba(238, 238, 235, 0.9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.46);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.desktop-menubar nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.desktop-menubar a {
+  white-space: nowrap;
+}
+
+.desktop-menubar a:hover,
+.desktop-menubar a:focus-visible {
+  outline: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.desktop-menubar .desktop-brand {
+  font-weight: 700;
+}
+
+.desktop-menubar p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.desktop-surface {
+  position: relative;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.1), transparent 39%),
+    linear-gradient(180deg, var(--desktop-blue) 0%, var(--desktop-blue-deep) 100%);
+  isolation: isolate;
+}
+
+.desktop-surface::after {
+  content: "";
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 61%, rgba(31, 61, 96, 0.08) 100%);
+  pointer-events: none;
+}
+
+.desktop-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.desktop-note {
+  position: absolute;
+  z-index: 9;
+  top: clamp(30px, 5vh, 58px);
+  left: clamp(20px, 4vw, 70px);
+  width: clamp(176px, 15vw, 232px);
+  min-height: 150px;
+  padding: 28px 17px 16px;
+  background: #fff39b;
+  box-shadow: 0 11px 22px rgba(37, 62, 90, 0.2);
+  color: #222119;
+  font-size: clamp(9px, 0.67vw, 11px);
+  line-height: 1.45;
+  transform: rotate(-0.65deg);
+}
+
+.desktop-note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 18px;
+  border-bottom: 1px solid rgba(91, 82, 35, 0.18);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.desktop-note > span {
+  position: absolute;
+  top: 7px;
+  left: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #eb5f4e;
+  box-shadow: 9px 0 #e8c949, 18px 0 #58a75a;
+}
+
+.desktop-note p {
+  margin: 0 0 11px;
+}
+
+.desktop-note p:last-child {
+  margin-bottom: 0;
+}
+
+.ceramic-interaction {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+}
+
+.ceramic-interaction:has(.ceramic-cursor[data-mask="true"]) {
+  cursor: none;
+}
+
+.ceramic-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ceramic-controls {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  right: 13px;
+  display: flex;
+  gap: 12px;
+}
+
+.ceramic-controls button {
+  margin: 0;
+  padding: 3px 0;
+  border: 0;
+  outline: 0;
+  color: rgba(255, 255, 255, 0.74);
+  background: transparent;
+  font: 8px/1 Arial, Helvetica, sans-serif;
+  text-shadow: 0 1px 2px rgba(27, 59, 91, 0.65);
+  cursor: pointer;
+}
+
+.ceramic-controls button:hover,
+.ceramic-controls button:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ceramic-cursor {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  margin: -29px 0 0 -10px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 80ms linear;
+}
+
+.ceramic-cursor[data-visible="true"][data-mask="true"] {
+  opacity: 1;
+}
+
+.ceramic-hammer-emoji {
+  display: block;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  font-size: 31px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 3px rgba(21, 44, 68, 0.4));
+  transform: rotate(-23deg);
+  transform-origin: 77% 78%;
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ceramic-interaction.is-pressed .ceramic-cursor[data-mask="true"] .ceramic-hammer-emoji {
+  transform: rotate(-47deg) translate(2px, 2px) scale(0.92);
+}
+
+.ceramic-loading {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-top-color: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: ceramic-spin 0.8s linear infinite;
+}
+
+.ceramic-loading.is-ready {
+  display: none;
+}
+
+@keyframes ceramic-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.desktop-icons {
+  position: absolute;
+  z-index: 12;
+  top: 43%;
+  left: 50%;
+  display: grid;
+  width: min(1040px, 86vw);
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  transform: translate(-50%, -50%);
+}
+
+.desktop-icon {
+  display: flex;
+  width: 148px;
+  min-height: 142px;
+  margin: 0 auto;
+  padding: 6px 4px 4px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(19, 41, 64, 0.84);
+}
+
+.desktop-icon-button {
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+  appearance: none;
+}
+
+.desktop-icon:hover,
+.desktop-icon:focus-visible {
+  border-color: rgba(255, 255, 255, 0.72);
+  outline: 0;
+  background: rgba(39, 94, 155, 0.35);
+}
+
+.desktop-icon-label {
+  display: block;
+  max-width: 145px;
+  overflow: hidden;
+  font-size: clamp(11px, 0.88vw, 14px);
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-glyph {
+  position: relative;
+  display: grid;
+  width: 96px;
+  height: 106px;
+  place-items: center;
+  filter: drop-shadow(2px 3px 2px rgba(28, 55, 81, 0.28));
+}
+
+.desktop-glyph b {
+  position: relative;
+  z-index: 2;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.desktop-glyph-document,
+.desktop-glyph-pdf {
+  width: 78px;
+  height: 102px;
+  border: 1px solid #b7b7b4;
+  border-radius: 5px 3px 4px 4px;
+  background:
+    linear-gradient(#b9b9b7, #b9b9b7) 19px 52px / 42px 4px no-repeat,
+    linear-gradient(#c6c6c4, #c6c6c4) 19px 64px / 34px 4px no-repeat,
+    linear-gradient(135deg, #fff 0%, #f5f5f2 62%, #dededb 100%);
+  color: #f14b32;
+  box-shadow: 0 7px 12px rgba(35, 63, 91, 0.23), inset 1px 1px rgba(255, 255, 255, 0.92);
+}
+
+.desktop-glyph-document::before,
+.desktop-glyph-pdf::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 24px;
+  height: 24px;
+  border-bottom: 1px solid #a8a9a8;
+  border-left: 1px solid #a8a9a8;
+  background: #d8d8d6;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.desktop-glyph-pdf {
+  color: #a7a7a3;
+}
+
+.desktop-glyph-document b {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  letter-spacing: -0.18em;
+  transform: translateY(-8px);
+}
+
+.desktop-glyph-pdf b {
+  align-self: end;
+  margin-bottom: 10px;
+  color: #a5a5a1;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.desktop-glyph-folder {
+  width: 118px;
+  height: 78px;
+  margin-top: 21px;
+  border: 1px solid #32769c;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #77d5f3 0%, #42addb 100%);
+  box-shadow: 0 8px 12px rgba(35, 63, 91, 0.25), inset 0 3px rgba(255, 255, 255, 0.46);
+}
+
+.desktop-glyph-folder::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 8px;
+  width: 43px;
+  height: 15px;
+  border: 1px solid #32769c;
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  background: #69caec;
+}
+
+.desktop-glyph-folder::after {
+  content: "↗";
+  position: absolute;
+  top: 20px;
+  left: 43px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  border: 4px solid rgba(45, 130, 174, 0.55);
+  place-items: center;
+  color: rgba(45, 130, 174, 0.62);
+  font-size: 18px;
+  transform: rotate(45deg);
+}
+
+.desktop-glyph-sticker {
+  width: 104px;
+  height: 92px;
+  margin-top: 8px;
+  border: 7px solid #f7f4e7;
+  border-radius: 50%;
+  outline: 6px solid #0b63b9;
+  outline-offset: -13px;
+  background: #f2f0df;
+  color: #0b63b9;
+  box-shadow: 0 7px 12px rgba(35, 63, 91, 0.27);
+  transform: rotate(-6deg);
+}
+
+.desktop-glyph-sticker b {
+  font-family: Arial Black, Arial, sans-serif;
+  font-size: 28px;
+  font-style: italic;
+  letter-spacing: -0.08em;
+}
+
+.desktop-glyph-monitor {
+  width: 98px;
+  height: 75px;
+  margin-top: 4px;
+  border: 7px solid #ddd2a3;
+  border-bottom-width: 14px;
+  border-radius: 5px;
+  background: radial-gradient(circle at 50% 48%, #2779ff 0%, #0739b7 65%, #031665 100%);
+  color: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 13px rgba(35, 63, 91, 0.28), inset 0 0 0 2px #4b472f;
+}
+
+.desktop-glyph-monitor::before {
+  content: "";
+  position: absolute;
+  bottom: -30px;
+  left: 31px;
+  width: 34px;
+  height: 17px;
+  background: #d5ca9b;
+  clip-path: polygon(36% 0, 64% 0, 72% 68%, 100% 78%, 100% 100%, 0 100%, 0 78%, 28% 68%);
+}
+
+.desktop-glyph-monitor b {
+  font-family: "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.desktop-glyph-mail {
+  width: 74px;
+  height: 74px;
+  border: 1px solid #a6a6a2;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff 0%, #e7e7e2 68%, #bdbdb8 100%);
+  color: #555;
+}
+
+.desktop-glyph-mail b {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.desktop-footer {
+  position: absolute;
+  z-index: 14;
+  right: 16px;
+  bottom: 10px;
+  left: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 8px;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(16, 42, 68, 0.7);
+}
+
+.desktop-footer p {
+  margin: 0;
+}
+
+.desktop-footer p + p::before {
+  content: "·";
+  margin-right: 8px;
+}
+
+.desktop-footer a {
+  margin-left: 8px;
+}
+
+.desktop-footer a:hover,
+.desktop-footer a:focus-visible {
+  outline: 0;
+  text-decoration: underline;
+}
+
+.desktop-window-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(14px, 3vw, 48px);
+  background: rgba(26, 47, 70, 0.3);
+  backdrop-filter: blur(5px) saturate(0.82);
+}
+
+.desktop-portfolio-window {
+  display: flex;
+  width: min(1480px, 95vw);
+  height: min(870px, 89svh);
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid rgba(38, 38, 38, 0.72);
+  border-radius: 11px;
+  background: #ececea;
+  box-shadow: 0 28px 80px rgba(15, 33, 51, 0.38), 0 2px 8px rgba(15, 33, 51, 0.24);
+  animation: desktop-window-open 240ms cubic-bezier(0.2, 0.84, 0.24, 1) both;
+  transform-origin: 50% 45%;
+}
+
+.desktop-portfolio-window.is-maximized {
+  width: calc(100vw - 16px);
+  height: calc(100svh - 16px);
+}
+
+.desktop-portfolio-window.is-minimized {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: min(420px, calc(100vw - 36px));
+  height: 31px;
+}
+
+.mac-window-titlebar {
+  position: relative;
+  display: grid;
+  min-height: 31px;
+  flex: 0 0 31px;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 11px;
+  border-bottom: 1px solid #b6b6b3;
+  background: linear-gradient(180deg, #f2f2f0 0%, #d8d8d5 100%);
+  color: #383836;
+  font: 600 10px/1 Arial, Helvetica, sans-serif;
+  letter-spacing: 0.025em;
+  text-shadow: 0 1px rgba(255, 255, 255, 0.72);
+}
+
+.mac-window-titlebar p {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.mac-window-status {
+  justify-self: end;
+  color: #757572;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.mac-traffic-lights {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mac-light {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0.5px solid rgba(0, 0, 0, 0.22);
+  border-radius: 50%;
+  outline: 0;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.35);
+  cursor: default;
+}
+
+.mac-light-close { background: #ff5f57; }
+.mac-light-minimize { background: #febc2e; }
+.mac-light-maximize { background: #28c840; }
+
+.mac-light:focus-visible {
+  box-shadow: 0 0 0 2px rgba(36, 112, 194, 0.42), inset 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.mac-browser-toolbar {
+  display: flex;
+  min-height: 39px;
+  flex: 0 0 39px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-bottom: 1px solid #c3c3bf;
+  background: #e9e9e6;
+  color: #41413f;
+  font: 11px/1 Arial, Helvetica, sans-serif;
+}
+
+.mac-browser-nav,
+.mac-browser-action {
+  display: grid;
+  width: 27px;
+  height: 26px;
+  flex: 0 0 27px;
+  border: 1px solid #b8b8b4;
+  border-radius: 5px;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.48);
+  font-size: 20px;
+  line-height: 1;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.75);
+}
+
+.mac-browser-nav.is-muted {
+  color: #aaa9a5;
+}
+
+.mac-address-field {
+  display: grid;
+  min-width: 0;
+  height: 26px;
+  flex: 1;
+  border: 1px solid #c1c1bd;
+  border-radius: 6px;
+  place-items: center;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.78);
+  color: #676764;
+  font-size: 10px;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.mac-browser-action {
+  font-size: 14px;
+}
+
+.desktop-portfolio-frame {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  border: 0;
+  background: var(--paper, #ededed);
+}
+
+@keyframes desktop-window-open {
+  from { opacity: 0; transform: translateY(18px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 760px) {
+  .desktop-note {
+    top: 24px;
+    left: 18px;
+    width: 176px;
+    min-height: 0;
+    padding: 26px 13px 12px;
+  }
+
+  .desktop-note p:nth-child(4) {
+    display: none;
+  }
+
+  .desktop-icons {
+    top: 61%;
+    width: calc(100% - 24px);
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+    row-gap: 3px;
+  }
+
+  .desktop-icon {
+    transform: scale(0.78);
+  }
+
+  .desktop-icon:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .desktop-footer p:not(:nth-child(2)) {
+    display: none;
+  }
+
+  .desktop-window-backdrop {
+    padding: 6px;
+  }
+
+  .desktop-portfolio-window,
+  .desktop-portfolio-window.is-maximized {
+    width: 100%;
+    height: calc(100svh - 12px);
+    border-radius: 8px;
+  }
+
+  .mac-window-status {
+    display: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .desktop-note {
+    transform: scale(0.9) rotate(-0.65deg);
+    transform-origin: top left;
+  }
+
+  .desktop-icons {
+    top: 62%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ceramic-hammer-emoji { transition: none; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .ceramic-cursor { display: none; }
+  .ceramic-interaction { cursor: default; }
+}
