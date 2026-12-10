@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties, type MouseEvent } from "react";
 import savedContent from "../public/portfolio-content.json";
+import optimizedImages from "../public/optimized-images.json";
 import { MediaLightbox } from "./media-lightbox";
 import { FloatingEyes } from "./floating-eyes";
 import { CeramicMaskInteraction } from "./ceramic-mask-interaction";
+
+const displayImage = (src: string) => (optimizedImages as Record<string, string>)[src] ?? src;
 
 type Project = {
   id: string;
@@ -142,14 +145,9 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
     flow.querySelectorAll(".project-detail-item").forEach(item => observer.observe(item));
     flow.addEventListener("load", measure, true);
     window.addEventListener("resize", measure);
-    Promise.all([
-      document.fonts.ready,
-      ...Array.from(flow.querySelectorAll("img")).map(image => image.decode().catch(() => {})),
-      ...Array.from(flow.querySelectorAll("video")).map(video => video.readyState >= 1 ? Promise.resolve() : new Promise<void>(resolve => {
-        video.addEventListener("loadedmetadata", () => resolve(), { once: true });
-        video.addEventListener("error", () => resolve(), { once: true });
-      })),
-    ]).then(() => { if (!cancelled) { assetsReady = true; measure(); } });
+    // Dimensions reserve the layout before downloads finish. Never block the
+    // whole project on offscreen media (or slow video metadata).
+    document.fonts.ready.then(() => { if (!cancelled) { assetsReady = true; measure(); } });
     measure();
     return () => { cancelled = true; observer.disconnect(); cancelAnimationFrame(frame); flow.removeEventListener("load", measure, true); window.removeEventListener("resize", measure); };
   }, [projects, editing, projectId]);
@@ -191,13 +189,13 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
               if (Number.isInteger(from) && from >= 0 && from < media.length) window.parent.postMessage({type:"detail-reorder", projectId, from, to:index}, "http://localhost:3001");
             }}>
               {editing && <div className="detail-drag-label">拖动排序 · {index + 1}</div>}
-              {item.kind === "video" ? <video src={item.src} controls playsInline preload="metadata" onDoubleClick={() => { if (!editing) setZoom(item); }} /> : (
+              {item.kind === "video" ? <video src={item.src} width={item.width} height={item.height} style={{ aspectRatio: `${item.width} / ${item.height}` }} controls playsInline preload="none" onDoubleClick={() => { if (!editing) setZoom(item); }} /> : (
                 // eslint-disable-next-line @next/next/no-img-element
                 item.src === "/images/resonant-field-detail.jpg" ? (
                   <div style={{ position: "relative", overflow: "hidden", aspectRatio: "1532 / 801" }}>
-                    <img src={item.src} alt={item.alt} style={{ position: "absolute", width: "109.14%", maxWidth: "none", height: "117.48%", left: "-4.57%", top: "-8.74%", aspectRatio: "auto" }} />
+                    <img src={displayImage(item.src)} alt={item.alt} loading={index < 2 ? "eager" : "lazy"} decoding="async" style={{ position: "absolute", width: "109.14%", maxWidth: "none", height: "117.48%", left: "-4.57%", top: "-8.74%", aspectRatio: "auto" }} />
                   </div>
-                ) : <img src={item.src} alt={item.alt} width={item.width} height={item.height} style={item.displayAspect ? { aspectRatio: item.displayAspect, objectFit: "cover" } : undefined} />
+                ) : <img src={displayImage(item.src)} alt={item.alt} width={item.width} height={item.height} loading={index < 2 ? "eager" : "lazy"} decoding="async" fetchPriority={index === 0 ? "high" : "auto"} style={{ aspectRatio: item.displayAspect ?? `${item.width} / ${item.height}`, ...(item.displayAspect ? { objectFit: "cover" as const } : {}) }} />
               )}
               <figcaption>
                 <div className="project-gallery-controls"><span>{selectedProject.number}.{index + 1}</span><span>{String(index + 1).padStart(2, "0")} / {String(media.length).padStart(2, "0")}</span></div>
@@ -276,7 +274,7 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
               <figure className="project-figure">
                 <a href={`/portfolio/${project.id}`} aria-label={`Open ${project.title}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={project.images?.[0]?.src ?? project.image} alt={project.images?.[0]?.alt ?? project.alt} width={project.images?.[0]?.width ?? project.width} height={project.images?.[0]?.height ?? project.height} />
+                <img src={displayImage(project.images?.[0]?.src ?? project.image)} alt={project.images?.[0]?.alt ?? project.alt} width={project.images?.[0]?.width ?? project.width} height={project.images?.[0]?.height ?? project.height} loading={index === 0 ? "eager" : "lazy"} decoding="async" fetchPriority={index === 0 ? "high" : "auto"} />
                 </a>
               </figure>
 
