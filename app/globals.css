@@ -699,7 +699,7 @@ figure {
 .mac-portfolio-desktop .project-detail-overview .project-detail-description { font-size: var(--portfolio-detail-body-size, var(--portfolio-description-size, 12px)); line-height: var(--portfolio-detail-body-leading, var(--portfolio-description-leading, 1.2)); max-width: var(--portfolio-detail-body-width, 100%); margin-top: var(--portfolio-detail-body-gap, var(--portfolio-description-gap, 10px)); text-align: var(--portfolio-detail-body-align, left); }
 .mac-portfolio-desktop .detail-media-flow .project-detail-item { display: inline-block; vertical-align: top; break-inside: avoid; width: 100%; margin: 0 0 var(--portfolio-project-gap, 36px); }
 .mac-portfolio-desktop .detail-media-flow.is-single { width: var(--portfolio-image-width, 100%); }
-.mac-portfolio-desktop .project-detail-item img, .mac-portfolio-desktop .project-detail-item video { aspect-ratio: auto; height: auto; object-fit: contain; }
+.mac-portfolio-desktop .project-detail-item img, .mac-portfolio-desktop .project-detail-item video { display: block; width: 100%; max-width: none; aspect-ratio: auto; height: auto; padding: 0; border: 0; background: transparent; object-fit: fill; }
 @media(max-width: 760px) { .detail-media-flow.is-masonry { display: block; } }
 .mac-portfolio-desktop .project-meta { text-transform: uppercase; border-top: 4px double var(--portfolio-rule-color, #444444); border-bottom: 0; padding: 7px 0; align-items: center; min-height: 0; line-height: 1.2; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
 .mac-portfolio-desktop .project-meta p:first-child { text-align: left; }

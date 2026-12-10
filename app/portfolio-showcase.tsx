@@ -197,7 +197,7 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
                   <div style={{ position: "relative", overflow: "hidden", aspectRatio: "1532 / 801" }}>
                     <img src={displayImage(item.src)} alt={item.alt} loading={index < 2 ? "eager" : "lazy"} decoding="async" style={{ position: "absolute", width: "109.14%", maxWidth: "none", height: "117.48%", left: "-4.57%", top: "-8.74%", aspectRatio: "auto" }} />
                   </div>
-                ) : <img src={displayImage(item.src)} alt={item.alt} width={imageSize(item).width} height={imageSize(item).height} loading={index < 2 ? "eager" : "lazy"} decoding="async" fetchPriority={index === 0 ? "high" : "auto"} style={{ aspectRatio: item.displayAspect ?? `${imageSize(item).width} / ${imageSize(item).height}`, ...(item.displayAspect ? { objectFit: "cover" as const } : {}) }} />
+                ) : <img src={displayImage(item.src)} alt={item.alt} width={imageSize(item).width} height={imageSize(item).height} loading={index < 2 ? "eager" : "lazy"} decoding="async" fetchPriority={index === 0 ? "high" : "auto"} style={{ aspectRatio: item.displayAspect ?? `auto ${imageSize(item).width} / ${imageSize(item).height}`, objectFit: item.displayAspect ? "cover" : "fill" }} />
               )}
               <figcaption>
                 <div className="project-gallery-controls"><span>{selectedProject.number}.{index + 1}</span><span>{String(index + 1).padStart(2, "0")} / {String(media.length).padStart(2, "0")}</span></div>
