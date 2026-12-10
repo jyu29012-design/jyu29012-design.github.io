@@ -51,13 +51,13 @@ export function FloatingEyes() {
   },[]);
   return <div className="floating-eyes" aria-label="可点击戳破的漂浮眼睛">
     {assets.map((asset,i)=><button key={asset} ref={node=>{nodes.current[i]=node}} className={`floating-eye${popped.includes(i)?" is-popped":""}`} style={{width:sizes[i],animationDelay:`${.2+i*.12}s`}} aria-label={`戳破眼睛 ${i+1}`} disabled={popped.includes(i)} onPointerMove={event=>{if(hammer.current){hammer.current.style.opacity="1";hammer.current.style.transform=`translate(${event.clientX-10}px,${event.clientY-29}px) rotate(-23deg)`}}} onPointerLeave={()=>{if(hammer.current)hammer.current.style.opacity="0"}} onClick={event=>{event.stopPropagation();if(hammer.current)hammer.current.style.opacity="0";const rect=event.currentTarget.getBoundingClientRect();visitEyes.positions[i]={x:rect.left,y:rect.top};visitEyes.popped=[...visitEyes.popped,i];setPopped([...visitEyes.popped])}}>
-      <img src={`/eyeball/${asset}.gif`} alt="" draggable={false}/>
+      <img src={`/eyeball/${asset}.webp`} alt="" draggable={false}/>
       {popped.includes(i)&&Array.from({length:12},(_,n)=>{
         const col=n%4,row=Math.floor(n/4);
         const angle=n*2.399+i;
         const floor=innerHeight-(visitEyes.positions[i]?.y??0)-(row+1)*sizes[i]/3-4-((i*7+n*3)%22);
         const dx=Math.max(-(visitEyes.positions[i]?.x??0),Math.min(innerWidth-(visitEyes.positions[i]?.x??0)-sizes[i],Math.cos(angle)*(60+n*6)));
-        return <span key={n} className={`eye-fragment${previouslyPopped.current.includes(i)?" is-settled":""}`} style={{backgroundImage:`url(/eyeball/${asset}.gif)`,backgroundSize:"400% 300%",backgroundPosition:`${col*100/3}% ${row*50}%`,left:`${col*25}%`,top:`${row*100/3}%`,'--fragment-x':`${dx}px`,'--fragment-y':`${floor}px`,'--fragment-rotate':`${(n%2?1:-1)*(90+n*24)}deg`,'--fragment-duration':`${1100+n*55}ms`} as CSSProperties}/>
+        return <span key={n} className={`eye-fragment${previouslyPopped.current.includes(i)?" is-settled":""}`} style={{backgroundImage:`url(/eyeball/${asset}.webp)`,backgroundSize:"400% 300%",backgroundPosition:`${col*100/3}% ${row*50}%`,left:`${col*25}%`,top:`${row*100/3}%`,'--fragment-x':`${dx}px`,'--fragment-y':`${floor}px`,'--fragment-rotate':`${(n%2?1:-1)*(90+n*24)}deg`,'--fragment-duration':`${1100+n*55}ms`} as CSSProperties}/>
       })}
     </button>)}
     <span ref={hammer} className="eye-hammer" aria-hidden="true">🔨</span>

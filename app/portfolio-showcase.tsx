@@ -147,7 +147,7 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
     window.addEventListener("resize", measure);
     // Dimensions reserve the layout before downloads finish. Never block the
     // whole project on offscreen media (or slow video metadata).
-    document.fonts.ready.then(() => { if (!cancelled) { assetsReady = true; measure(); } });
+    assetsReady = true;
     measure();
     return () => { cancelled = true; observer.disconnect(); cancelAnimationFrame(frame); flow.removeEventListener("load", measure, true); window.removeEventListener("resize", measure); };
   }, [projects, editing, projectId]);

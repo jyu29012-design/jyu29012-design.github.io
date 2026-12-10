@@ -58,7 +58,7 @@
   src: url("https://type.cargo.site/files/CargoMonumentGroteskPlusVariable.woff2") format("woff2-variations");
   font-style: normal;
   font-weight: 200 900;
-  font-display: block;
+  font-display: swap;
 }
 
 @font-face {
@@ -66,7 +66,7 @@
   src: url("https://type.cargo.site/files/CargoGaisyrSemi-Mono-Bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
-  font-display: block;
+  font-display: swap;
 }
 
 @font-face {
@@ -74,7 +74,7 @@
   src: url("https://type.cargo.site/files/CargoMonumentGroteskItalicPlusVariable.woff2") format("woff2-variations");
   font-style: italic;
   font-weight: 200 900;
-  font-display: block;
+  font-display: swap;
 }
 
 :root {
