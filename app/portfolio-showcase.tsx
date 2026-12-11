@@ -86,18 +86,21 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
     const stream = streamRef.current;
     if (!stream) return;
     const update = () => {
-      const boundary = stream.getBoundingClientRect().top + stream.clientHeight * 0.3;
-      let active = projects[0].id;
+      const mobile = matchMedia("(max-width: 760px)").matches;
+      const boundary = mobile ? innerHeight * 0.3 : stream.getBoundingClientRect().top + stream.clientHeight * 0.3;
+      let active = mobile ? "" : projects[0].id;
       for (const article of stream.querySelectorAll<HTMLElement>(".project")) {
         if (article.getBoundingClientRect().top <= boundary) active = article.id;
       }
       setActiveId(active);
     };
     stream.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
     return () => {
       stream.removeEventListener("scroll", update);
+      window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
   }, [projects, projectId]);
