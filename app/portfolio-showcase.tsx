@@ -43,6 +43,8 @@ type Project = {
 
 export function PortfolioShowcase({ embedded = false, projectId: initialProjectId }: { embedded?: boolean; projectId?: string }) {
   const [projectId, setProjectId] = useState(initialProjectId);
+  const [mobileDescriptionExpanded, setMobileDescriptionExpanded] = useState(false);
+  useEffect(() => { setMobileDescriptionExpanded(false); }, [projectId]);
   useEffect(() => {
     const sync = () => { const match = location.pathname.match(/^\/portfolio\/([^/]+)$/); setProjectId(match ? decodeURIComponent(match[1]) : undefined); };
     window.addEventListener("popstate", sync);
@@ -169,7 +171,8 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
           <div className="portfolio-index project-detail-overview">
             <div className="index-heading"><h1>{selectedProject.title}</h1></div>
             <p>{selectedProject.type.toLowerCase()} · {selectedProject.year}</p>
-            <div className="project-description project-detail-description">{selectedProject.detailDescription ?? selectedProject.description}</div>
+            <div id="detail-description" className={`project-description project-detail-description${mobileDescriptionExpanded ? "" : " is-mobile-collapsed"}`}>{selectedProject.detailDescription ?? selectedProject.description}</div>
+            <button className="mobile-description-toggle" aria-expanded={mobileDescriptionExpanded} aria-controls="detail-description" onClick={() => setMobileDescriptionExpanded(value => !value)}>{mobileDescriptionExpanded ? "Read less −" : "Read more +"}</button>
             <a className="project-open-link" href={`/#${selectedProject.id}`}>Back to selected works</a>
           </div>
           <footer className="index-footer">
