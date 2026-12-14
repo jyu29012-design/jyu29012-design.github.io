@@ -712,6 +712,24 @@ figure {
 .mac-portfolio-desktop .project-open-link:hover, .mac-portfolio-desktop .project-open-link:focus-visible { color: var(--portfolio-highlight, #003cff); }
 .project-documents { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin-top: 14px; }
 .project-documents .project-open-link { text-decoration: underline; text-underline-offset: 3px; }
+.publication-reader { margin-top: 12px; }
+.publication-reader-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 0; font-size: 12px; }
+.publication-reader-tabs { display: flex; gap: 18px; }
+.publication-reader-tabs button { padding: 5px 0; border: 0; border-bottom: 1px solid transparent; background: transparent; cursor: pointer; color: #444; }
+.publication-reader-tabs button[aria-pressed="true"] { color: #0034e0; border-bottom-color: currentColor; }
+.publication-reader-toolbar a { color: #444; text-decoration: underline; text-underline-offset: 3px; }
+.publication-reader-toolbar a:hover { color: #0034e0; }
+.publication-reader-frame { display: block; width: 100%; height: max(540px, 78svh); border: 0; background: #f4f4f4; }
+.publication-reader-help { margin: 8px 0 24px; font-size: 10px; line-height: 1.4; color: #666; }
+.publication-reader-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 8px 0 12px; font-size: 12px; }
+.publication-reader-controls button { padding: 6px 0; background: transparent; border: 0; color: #444; cursor: pointer; }
+.publication-reader-controls button:disabled { opacity: .35; cursor: default; }
+.publication-reader-controls button:hover:not(:disabled) { color: #0034e0; }
+.publication-reader-controls input { width: 48px; padding: 4px; border: 1px solid #ddd; background: white; color: inherit; font: inherit; }
+.publication-reader-viewport { position: relative; overflow: auto; height: 78svh; min-height: 420px; padding: 12px; background: #f3f3f3; }
+.publication-reader-viewport canvas { display: block; margin: 0 auto; }
+.publication-reader-status { position: sticky; top: 0; margin: 0; font-size: 12px; color: #444; }
+.publication-reader-status:empty { display: none; }
 .mac-portfolio-desktop .identity span { white-space: pre-line; }
 .mac-portfolio-desktop .portfolio-shell { padding: var(--portfolio-page-padding, 0px); column-gap: var(--portfolio-column-gap, 0px); grid-template-columns: minmax(0, var(--portfolio-left-width)) minmax(0, 1fr); }
 .mac-portfolio-desktop .index-panel { height: calc(100svh - 2 * var(--portfolio-page-padding, 0px)); font-family: var(--portfolio-left-font, "Monument Grotesk Mono Variable"), monospace; font-size: var(--portfolio-left-size, clamp(11px, .85vw, 16px)); }

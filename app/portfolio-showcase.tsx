@@ -7,6 +7,7 @@ import imageDimensions from "../public/image-dimensions.json";
 import { MediaLightbox } from "./media-lightbox";
 import { FloatingEyes } from "./floating-eyes";
 import { CeramicMaskInteraction } from "./ceramic-mask-interaction";
+import { PublicationReader } from "./publication-reader";
 
 const displayImage = (src: string) => (optimizedImages as Record<string, string>)[src] ?? src;
 const imageSize = (item: { src: string; width: number; height: number }) => (imageDimensions as Record<string, { width: number; height: number }>)[item.src] ?? item;
@@ -161,7 +162,8 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
     return () => { cancelled = true; observer.disconnect(); cancelAnimationFrame(frame); flow.removeEventListener("load", measure, true); window.removeEventListener("resize", measure); };
   }, [projects, editing, projectId]);
   if (projectId && selectedProject) {
-    const media = selectedProject.detailImages ?? selectedProject.images ?? [{ kind: "image" as const, src: selectedProject.image, alt: selectedProject.alt, width: selectedProject.width, height: selectedProject.height }];
+    const allMedia = selectedProject.detailImages ?? selectedProject.images ?? [{ kind: "image" as const, src: selectedProject.image, alt: selectedProject.alt, width: selectedProject.width, height: selectedProject.height }];
+    const media = selectedProject.documents?.length ? allMedia.filter(item => item.src === "/thesis/manifesto.png") : allMedia;
     return (
       <div className="mac-portfolio-desktop is-embedded" onClick={navigate} style={{ ...layout, ...selectedProject.detailStyle } as CSSProperties}>
       {/soft\s*identity/i.test(selectedProject.title) && !selectedProject.documents?.length && !editing && !zoom && <FloatingEyes key={selectedProject.id} />}
@@ -192,7 +194,8 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
             <p>{selectedProject.type.toLowerCase()}</p>
             <p>{selectedProject.year}</p>
           </header>
-          <div ref={flowRef} data-ready={readyProject === projectId} aria-busy={readyProject !== projectId} className={`detail-media-flow${selectedProject.detailLayout === "single" ? " is-single" : " is-masonry"}`}>
+          {selectedProject.documents?.length ? <PublicationReader key={selectedProject.id} documents={selectedProject.documents} /> : null}
+          <div ref={flowRef} data-ready={readyProject === projectId} aria-busy={readyProject !== projectId} className={`detail-media-flow${selectedProject.documents?.length || selectedProject.detailLayout === "single" ? " is-single" : " is-masonry"}`}>
           {media.map((item, index) => (
             <figure className={`project-detail-item${editing ? " is-editable" : ""}`} key={`${item.src}-${index}`} style={{ gridColumn: item.placement === "full" ? "1 / -1" : item.placement === "left" ? "1 / 7" : item.placement === "right" ? "7 / -1" : "span 6", width: `${item.displayWidth ?? 100}%` }} onClick={event => { if (!editing && (event.target as HTMLElement).tagName === "IMG") setZoom(item); }} draggable={editing} onDragStart={event => { event.dataTransfer.setData("text/plain", String(index)); }} onDragOver={event => { if (editing) event.preventDefault(); }} onDrop={event => {
               if (!editing) return; event.preventDefault();
