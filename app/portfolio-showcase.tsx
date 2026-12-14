@@ -25,6 +25,8 @@ type Project = {
   href?: string;
   description: ReactNode;
   detailDescription?: string;
+  coverAspect?: string;
+  documents?: Array<{ label: string; src: string }>;
   detailLayout?: "single" | "masonry";
   detailStyle?: Record<string, string>;
   detailImages?: NonNullable<Project["images"]>;
@@ -162,7 +164,7 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
     const media = selectedProject.detailImages ?? selectedProject.images ?? [{ kind: "image" as const, src: selectedProject.image, alt: selectedProject.alt, width: selectedProject.width, height: selectedProject.height }];
     return (
       <div className="mac-portfolio-desktop is-embedded" onClick={navigate} style={{ ...layout, ...selectedProject.detailStyle } as CSSProperties}>
-      {/soft\s*identity/i.test(selectedProject.title) && !editing && !zoom && <FloatingEyes key={selectedProject.id} />}
+      {/soft\s*identity/i.test(selectedProject.title) && !selectedProject.documents?.length && !editing && !zoom && <FloatingEyes key={selectedProject.id} />}
       <section className="mac-portfolio-window">
       <main className="portfolio-shell project-detail-shell">
         <aside key="sidebar" className="index-panel project-detail-intro">
@@ -176,6 +178,7 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
             <p>{selectedProject.type.toLowerCase()} · {selectedProject.year}</p>
             <div id="detail-description" className={`project-description project-detail-description${mobileDescriptionExpanded ? "" : " is-mobile-collapsed"}`}>{selectedProject.detailDescription ?? selectedProject.description}</div>
             <button className="mobile-description-toggle" aria-expanded={mobileDescriptionExpanded} aria-controls="detail-description" onClick={() => setMobileDescriptionExpanded(value => !value)}>{mobileDescriptionExpanded ? "Read less −" : "Read more +"}</button>
+            {selectedProject.documents && <nav className="project-documents" aria-label="Project publications">{selectedProject.documents.map(document => <a key={document.src} className="project-open-link" href={document.src} target="_blank" rel="noopener noreferrer">{document.label}</a>)}</nav>}
             <a className="project-open-link" href={`/#${selectedProject.id}`}>Back to selected works</a>
           </div>
           <footer className="index-footer">
@@ -282,7 +285,7 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
               <figure className="project-figure">
                 <a href={`/portfolio/${project.id}`} aria-label={`Open ${project.title}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={displayImage(project.images?.[0]?.src ?? project.image)} alt={project.images?.[0]?.alt ?? project.alt} width={project.images?.[0]?.width ?? project.width} height={project.images?.[0]?.height ?? project.height} loading={index === 0 ? "eager" : "lazy"} decoding="async" fetchPriority={index === 0 ? "high" : "auto"} />
+                <img src={displayImage(project.images?.[0]?.src ?? project.image)} alt={project.images?.[0]?.alt ?? project.alt} width={project.images?.[0]?.width ?? project.width} height={project.images?.[0]?.height ?? project.height} loading={index === 0 ? "eager" : "lazy"} decoding="async" fetchPriority={index === 0 ? "high" : "auto"} style={project.coverAspect ? { aspectRatio: project.coverAspect, height: "auto", background: "transparent" } : undefined} />
                 </a>
               </figure>
 

@@ -710,6 +710,8 @@ figure {
 .mac-portfolio-desktop .project-open-link { color: var(--portfolio-link-color, #444444); border: 0; width: var(--portfolio-link-line-length, 100%); font-size: 10px; padding-top: 7px; padding-bottom: 7px; }
 .mac-portfolio-desktop .project-end { border: 0; }
 .mac-portfolio-desktop .project-open-link:hover, .mac-portfolio-desktop .project-open-link:focus-visible { color: var(--portfolio-highlight, #003cff); }
+.project-documents { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin-top: 14px; }
+.project-documents .project-open-link { text-decoration: underline; text-underline-offset: 3px; }
 .mac-portfolio-desktop .identity span { white-space: pre-line; }
 .mac-portfolio-desktop .portfolio-shell { padding: var(--portfolio-page-padding, 0px); column-gap: var(--portfolio-column-gap, 0px); grid-template-columns: minmax(0, var(--portfolio-left-width)) minmax(0, 1fr); }
 .mac-portfolio-desktop .index-panel { height: calc(100svh - 2 * var(--portfolio-page-padding, 0px)); font-family: var(--portfolio-left-font, "Monument Grotesk Mono Variable"), monospace; font-size: var(--portfolio-left-size, clamp(11px, .85vw, 16px)); }

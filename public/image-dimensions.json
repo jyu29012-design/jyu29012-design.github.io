@@ -218,5 +218,69 @@
   "/uploads/aac3cab4-2118-44f4-8731-7f3781409840.jpg": {
     "width": 3721,
     "height": 2631
+  },
+  "/thesis/zine/page-01.jpg": {
+    "width": 1063,
+    "height": 1500
+  },
+  "/thesis/manifesto.png": {
+    "width": 2480,
+    "height": 3508
+  },
+  "/thesis/zine/page-02.jpg": {
+    "width": 1500,
+    "height": 1060
+  },
+  "/thesis/zine/page-03.jpg": {
+    "width": 1500,
+    "height": 1060
+  },
+  "/thesis/zine/page-04.jpg": {
+    "width": 1500,
+    "height": 1060
+  },
+  "/thesis/zine/page-05.jpg": {
+    "width": 1500,
+    "height": 1060
+  },
+  "/thesis/zine/page-06.jpg": {
+    "width": 1500,
+    "height": 463
+  },
+  "/thesis/zine/page-07.jpg": {
+    "width": 1500,
+    "height": 1060
+  },
+  "/thesis/zine/page-08.jpg": {
+    "width": 1500,
+    "height": 1060
+  },
+  "/thesis/zine/page-09.jpg": {
+    "width": 1500,
+    "height": 1060
+  },
+  "/thesis/zine/page-10.jpg": {
+    "width": 1500,
+    "height": 534
+  },
+  "/thesis/zine/page-11.jpg": {
+    "width": 1500,
+    "height": 1060
+  },
+  "/thesis/zine/page-12.jpg": {
+    "width": 1500,
+    "height": 1060
+  },
+  "/thesis/zine/page-13.jpg": {
+    "width": 1062,
+    "height": 1500
+  },
+  "/thesis/thesis-cover.png": {
+    "width": 990,
+    "height": 1400
+  },
+  "/thesis/thesis-abstract.png": {
+    "width": 990,
+    "height": 1400
   }
 }

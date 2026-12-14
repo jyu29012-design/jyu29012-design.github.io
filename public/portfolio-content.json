@@ -641,6 +641,45 @@
         "--portfolio-detail-body-gap": "20px"
       },
       "detailDescription": "The beach at Indianola was once home to the Suquamish tribe, but today the Aboriginal reservation is occupied and used by non-Indigenous people, forcing Indigenous people off the land that should be theirs.\n\nGiven the current low level of Aboriginal land occupation and the rich fishing resources of Indianola Bay, the project aims to establish a fishing center for Aboriginal economic development and cultural promotion in this area, restoring their traditional fishing industry with canoes, providing facilities for fishing, processing and marketing their products, providing opportunities for Aboriginal trade equity, and helping Aboriginal people to accumulate assets and gradually reclaim their land."
+    },
+    {
+      "id": "soft-identity-thesis",
+      "number": "7",
+      "title": "Soft Identity — Thesis",
+      "indexType": "research / publication",
+      "type": "Thesis / Zine / Manifesto",
+      "year": "2026",
+      "image": "/thesis/zine/page-01.jpg",
+      "alt": "Soft Identity zine cover",
+      "width": 1063,
+      "height": 1500,
+      "coverAspect": "auto",
+      "description": "Tracing the Path from Voice to Identity examines how computational voice analysis turns vocal information into claims about a person. A thesis, manifesto and zine question fixed identity through critical research and visual composition.",
+      "detailDescription": "Soft Identity: Tracing the Path from Voice to Identity\n\nThis research examines how voice becomes evidence of identity through computational analysis. Drawing on practical ontology, theories of listening and queer phenomenology, it asks how selected recordings, categories and learned expectations shape the person a system claims to recognise or imagine.\n\nThe thesis brings theoretical and technical analysis into conversation with the cases of SIIP and Speech2Face, and with the design practice of Soft Identity. Voice comparison and abstract collage make the passage from vocal features to identity visible, open to question and possible to rearrange.\n\nAn accompanying manifesto rejects fixed correspondences between voice and identity. The zine translates the argument into direct language, images and typography, making space for uncertainty, ambiguity and unfinished forms.\n\nMArch Design for Performance and Interaction, The Bartlett School of Architecture, University College London. 2026.",
+      "detailLayout": "masonry",
+      "images": [{"src":"/thesis/zine/page-01.jpg","kind":"image","alt":"Soft Identity zine cover","width":1063,"height":1500}],
+      "detailImages": [
+        {"src":"/thesis/zine/page-01.jpg","kind":"image","alt":"Zine — cover","width":1063,"height":1500},
+        {"src":"/thesis/manifesto.png","kind":"image","alt":"Soft Identity — manifesto","width":2480,"height":3508},
+        {"src":"/thesis/zine/page-02.jpg","kind":"image","alt":"Zine — page 2","width":1063,"height":1500},
+        {"src":"/thesis/zine/page-03.jpg","kind":"image","alt":"Zine — page 3","width":1063,"height":1500},
+        {"src":"/thesis/zine/page-04.jpg","kind":"image","alt":"Zine — page 4","width":1063,"height":1500},
+        {"src":"/thesis/zine/page-05.jpg","kind":"image","alt":"Zine — page 5","width":1063,"height":1500},
+        {"src":"/thesis/zine/page-06.jpg","kind":"image","alt":"Zine — page 6","width":1063,"height":1500},
+        {"src":"/thesis/zine/page-07.jpg","kind":"image","alt":"Zine — page 7","width":1063,"height":1500},
+        {"src":"/thesis/zine/page-08.jpg","kind":"image","alt":"Zine — page 8","width":1063,"height":1500},
+        {"src":"/thesis/zine/page-09.jpg","kind":"image","alt":"Zine — page 9","width":1063,"height":1500},
+        {"src":"/thesis/zine/page-10.jpg","kind":"image","alt":"Zine — page 10","width":1063,"height":1500},
+        {"src":"/thesis/zine/page-11.jpg","kind":"image","alt":"Zine — page 11","width":1063,"height":1500},
+        {"src":"/thesis/zine/page-12.jpg","kind":"image","alt":"Zine — page 12","width":1063,"height":1500},
+        {"src":"/thesis/zine/page-13.jpg","kind":"image","alt":"Zine — page 13","width":1063,"height":1500},
+        {"src":"/thesis/thesis-cover.png","kind":"image","alt":"Thesis — title page","width":990,"height":1400},
+        {"src":"/thesis/thesis-abstract.png","kind":"image","alt":"Thesis — abstract","width":990,"height":1400}
+      ],
+      "documents": [
+        {"label":"Read thesis (PDF · 30 MB)","src":"/thesis/soft-identity-thesis.pdf"},
+        {"label":"Read zine (PDF · 12 MB)","src":"/thesis/soft-identity-zine.pdf"}
+      ]
     }
   ],
   "profile": {
