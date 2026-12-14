@@ -649,7 +649,7 @@
       "indexType": "research / publication",
       "type": "Thesis / Zine / Manifesto",
       "year": "2026",
-      "image": "/thesis/thesis-cover-landscape.png",
+      "image": "/thesis/thesis-cover-left.png",
       "alt": "Soft Identity — Tracing the Path from Voice to Identity",
       "width": 1920,
       "height": 1080,
@@ -657,7 +657,7 @@
       "description": "Tracing the Path from Voice to Identity examines how computational voice analysis turns vocal information into claims about a person. A thesis, manifesto and zine question fixed identity through critical research and visual composition.",
       "detailDescription": "Soft Identity: Tracing the Path from Voice to Identity\n\nThis research examines how voice becomes evidence of identity through computational analysis. Drawing on practical ontology, theories of listening and queer phenomenology, it asks how selected recordings, categories and learned expectations shape the person a system claims to recognise or imagine.\n\nThe thesis brings theoretical and technical analysis into conversation with the cases of SIIP and Speech2Face, and with the design practice of Soft Identity. Voice comparison and abstract collage make the passage from vocal features to identity visible, open to question and possible to rearrange.\n\nAn accompanying manifesto rejects fixed correspondences between voice and identity. The zine translates the argument into direct language, images and typography, making space for uncertainty, ambiguity and unfinished forms.\n\nMArch Design for Performance and Interaction, The Bartlett School of Architecture, University College London. 2026.",
       "detailLayout": "masonry",
-      "images": [{"src":"/thesis/thesis-cover-landscape.png","kind":"image","alt":"Soft Identity — Tracing the Path from Voice to Identity","width":1920,"height":1080}],
+      "images": [{"src":"/thesis/thesis-cover-left.png","kind":"image","alt":"Soft Identity — Tracing the Path from Voice to Identity","width":1920,"height":1080}],
       "detailImages": [
         {"src":"/thesis/zine/page-01.jpg","kind":"image","alt":"Zine — cover","width":1063,"height":1500},
         {"src":"/thesis/manifesto.png","kind":"image","alt":"Soft Identity — manifesto","width":2480,"height":3508,"placement":"full"},

@@ -180,7 +180,6 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
             <p>{selectedProject.type.toLowerCase()} · {selectedProject.year}</p>
             <div id="detail-description" className={`project-description project-detail-description${mobileDescriptionExpanded ? "" : " is-mobile-collapsed"}`}>{selectedProject.detailDescription ?? selectedProject.description}</div>
             <button className="mobile-description-toggle" aria-expanded={mobileDescriptionExpanded} aria-controls="detail-description" onClick={() => setMobileDescriptionExpanded(value => !value)}>{mobileDescriptionExpanded ? "Read less −" : "Read more +"}</button>
-            {selectedProject.documents && <nav className="project-documents" aria-label="Project publications">{selectedProject.documents.map(document => <a key={document.src} className="project-open-link" href={document.src} target="_blank" rel="noopener noreferrer">{document.label}</a>)}</nav>}
             <a className="project-open-link" href={`/#${selectedProject.id}`}>Back to selected works</a>
           </div>
           <footer className="index-footer">
@@ -194,10 +193,10 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
             <p>{selectedProject.type.toLowerCase()}</p>
             <p>{selectedProject.year}</p>
           </header>
-          {selectedProject.documents?.length ? <PublicationReader key={selectedProject.id} documents={selectedProject.documents} /> : null}
-          <div ref={flowRef} data-ready={readyProject === projectId} aria-busy={readyProject !== projectId} className={`detail-media-flow${selectedProject.documents?.length || selectedProject.detailLayout === "single" ? " is-single" : " is-masonry"}`}>
+          <div ref={flowRef} data-ready={readyProject === projectId} aria-busy={readyProject !== projectId} className={`detail-media-flow${selectedProject.documents?.length ? " is-masonry publication-flow" : selectedProject.detailLayout === "single" ? " is-single" : " is-masonry"}`}>
+          {selectedProject.documents?.[0] && <figure className="project-detail-item publication-thesis" style={{ gridColumn: "1 / 7" }}><PublicationReader documents={[selectedProject.documents[0]]} /></figure>}
           {media.map((item, index) => (
-            <figure className={`project-detail-item${editing ? " is-editable" : ""}`} key={`${item.src}-${index}`} style={{ gridColumn: item.placement === "full" ? "1 / -1" : item.placement === "left" ? "1 / 7" : item.placement === "right" ? "7 / -1" : "span 6", width: `${item.displayWidth ?? 100}%` }} onClick={event => { if (!editing && (event.target as HTMLElement).tagName === "IMG") setZoom(item); }} draggable={editing} onDragStart={event => { event.dataTransfer.setData("text/plain", String(index)); }} onDragOver={event => { if (editing) event.preventDefault(); }} onDrop={event => {
+            <figure className={`project-detail-item${selectedProject.documents?.length ? " publication-manifesto" : ""}${editing ? " is-editable" : ""}`} key={`${item.src}-${index}`} style={{ gridColumn: selectedProject.documents?.length ? "7 / -1" : item.placement === "full" ? "1 / -1" : item.placement === "left" ? "1 / 7" : item.placement === "right" ? "7 / -1" : "span 6", width: `${item.displayWidth ?? 100}%` }} onClick={event => { if (!editing && (event.target as HTMLElement).tagName === "IMG") setZoom(item); }} draggable={editing} onDragStart={event => { event.dataTransfer.setData("text/plain", String(index)); }} onDragOver={event => { if (editing) event.preventDefault(); }} onDrop={event => {
               if (!editing) return; event.preventDefault();
               const from = Number(event.dataTransfer.getData("text/plain"));
               if (Number.isInteger(from) && from >= 0 && from < media.length) window.parent.postMessage({type:"detail-reorder", projectId, from, to:index}, "http://localhost:3001");
@@ -225,6 +224,7 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
               }}>↔</button>}
             </figure>
           ))}
+          {selectedProject.documents?.[1] && <figure className="project-detail-item publication-zine" style={{ gridColumn: "1 / 7" }}><PublicationReader documents={[selectedProject.documents[1]]} /></figure>}
           </div>
         </section>
       </main>
