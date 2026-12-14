@@ -13,12 +13,25 @@ const bottles = [
 function BottleDrawing() {
   return <svg viewBox="0 0 180 220" aria-hidden="true" fill="none">
     <g className="bottle-drawing" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round">
-      <path d="M79 32V67C44 72 22 99 22 135C22 174 52 203 90 203C128 203 158 174 158 135C158 99 136 72 101 67V32" />
+      {/* Rear ring: hidden behind the spherical chamber. */}
+      <g strokeDasharray="2 3" opacity=".3">
+        <path d="M24 116C46 91 135 91 155 124M23 125C48 101 138 102 157 133M24 135C51 113 139 113 158 142" />
+        <path d="M29 153C52 181 137 189 154 158M33 165C59 195 139 193 150 171" />
+        <path d="M26 111C18 130 20 151 29 166" />
+      </g>
+      {/* Sphere contour stops where the foreground ring occludes it. */}
+      <path d="M79 67C54 71 34 86 26 111M29 166C40 189 63 203 90 203C128 203 158 174 158 135C158 99 136 72 101 67" />
+      <path d="M79 70C52 75 34 96 28 120M37 177C52 193 73 200 92 200C126 199 154 174 155 140C156 110 136 80 104 71" strokeDasharray="2 3" opacity=".25" />
+      {/* Continuous front ring with a single, closed end section. */}
+      <path d="M26 111C-1 124 5 155 60 174L60 187C1 168-8 128 26 111Z" fill="white" />
+      <path d="M26 117C6 130 15 154 60 180" opacity=".5" />
+      <path d="M60 174L65 170V183L60 187Z" fill="white" />
+      <path d="M60 180L65 176" opacity=".4" />
+      {/* Neck is an open cylinder; no diagonal closure across its face. */}
+      <path d="M79 32V75M101 32V75" />
       <ellipse cx="90" cy="32" rx="11" ry="4" /><ellipse cx="90" cy="32" rx="7" ry="2.2" />
-      <path d="M79 59Q90 65 101 59M24 135C24 112 154 112 156 135M25 148C25 172 155 172 156 148" strokeDasharray="3 4" opacity=".35" />
-      <path d="M28 109C5 120 6 154 59 172L59 160C25 148 18 133 32 122" />
-      <path d="M59 160L65 157V169L59 172M28 115C10 127 18 150 59 166" opacity=".5" />
-      <path d="M83 35V60M97 35V60" strokeDasharray="2 3" opacity=".3" />
+      <path d="M79 75C79 81 101 81 101 75" />
+      <path d="M79 75C79 69 101 69 101 75M83 36V74M97 36V74" strokeDasharray="2 3" opacity=".3" />
     </g>
     <g className="bottle-breath" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
       <path d="M40 20H69C85 20 85 3 75 3C66 3 64 10 67 14M30 27H88C104 27 104 9 94 9C85 9 83 16 86 20M40 34H75C91 34 91 52 80 52C71 52 68 45 71 40" />
