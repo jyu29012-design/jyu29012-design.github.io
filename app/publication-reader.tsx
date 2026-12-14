@@ -14,6 +14,7 @@ export function PublicationReader({ documents }: { documents: Array<{ label: str
   const viewport = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const document = documents[0];
+  const isZineCover = /zine/i.test(document.label) && page === 1;
   const step = (delta: number) => { if (pdf) setPage(value => Math.max(1, Math.min(pdf.numPages, value + delta))); };
   useEffect(() => {
     const element = viewport.current;
@@ -42,7 +43,7 @@ export function PublicationReader({ documents }: { documents: Array<{ label: str
     pdf.getPage(page).then(async content => {
       if (cancelled || !canvas.current) return;
       const view = content.getViewport({ scale: 1 });
-      const sized = content.getViewport({ scale: width / view.width });
+      const sized = content.getViewport({ scale: width / view.width * (isZineCover ? 0.5 : 1) });
       const density = Math.min(window.devicePixelRatio || 1, 2);
       const element = canvas.current;
       element.width = Math.ceil(sized.width * density);
@@ -54,9 +55,9 @@ export function PublicationReader({ documents }: { documents: Array<{ label: str
       if (!cancelled) { setBusy(false); viewport.current?.scrollTo(0, 0); }
     }).catch(reason => { if (!cancelled && reason?.name !== "RenderingCancelledException") { setError("Unable to display this page. Please refresh to retry."); setBusy(false); } });
     return () => { cancelled = true; render?.cancel(); };
-  }, [pdf, page, width]);
+  }, [pdf, page, width, isZineCover]);
   return <section className="publication-reader is-inline" aria-label={/zine/i.test(document.label) ? "Zine reader" : "Thesis reader"} tabIndex={0} onKeyDown={event => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); step(event.key === "ArrowLeft" ? -1 : 1); } }}>
-    <div ref={viewport} className="publication-reader-viewport" aria-busy={busy} onContextMenu={event => event.preventDefault()} onTouchStart={event => { touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }} onTouchEnd={event => { if (!touch.current) return; const dx = event.changedTouches[0].clientX - touch.current.x; const dy = event.changedTouches[0].clientY - touch.current.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1); touch.current = null; }}>
+    <div ref={viewport} className={`publication-reader-viewport${isZineCover ? " is-zine-cover" : ""}`} aria-busy={busy} onContextMenu={event => event.preventDefault()} onTouchStart={event => { touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }; }} onTouchEnd={event => { if (!touch.current) return; const dx = event.changedTouches[0].clientX - touch.current.x; const dy = event.changedTouches[0].clientY - touch.current.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1); touch.current = null; }}>
       <p role="status" className="publication-reader-status">{error || (busy ? "Loading PDF…" : "")}</p>
       <canvas ref={canvas} aria-label={`${/zine/i.test(document.label) ? "Zine" : "Thesis"}, page ${page}`} style={{ visibility: pdf && !error ? "visible" : "hidden" }} />
       <button className="publication-page-prev" aria-label="Previous page" disabled={!pdf || busy || page === 1} onClick={() => step(-1)}>‹</button>

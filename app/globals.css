@@ -751,6 +751,7 @@ figure {
 .publication-flow .publication-reader { margin-top: 0; }
 .publication-reader.is-inline .publication-reader-viewport { height: auto; min-height: 0; padding: 0; overflow: hidden; background: transparent; touch-action: pan-y; }
 .publication-reader.is-inline canvas { width: 100% !important; height: auto !important; max-width: 100%; }
+.publication-reader.is-inline .is-zine-cover canvas { width: 50% !important; }
 .publication-reader.is-inline .publication-reader-status { position: absolute; z-index: 2; top: 12px; left: 12px; }
 .publication-page-prev, .publication-page-next { position: absolute; top: 0; bottom: 0; width: 18%; padding: 0 8px; border: 0; background: transparent; color: #444; font-size: 34px; opacity: 0; cursor: pointer; }
 .publication-page-prev { left: 0; text-align: left; }
