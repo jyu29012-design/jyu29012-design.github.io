@@ -14,7 +14,7 @@ export function PublicationReader({ documents }: { documents: Array<{ label: str
   const viewport = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const document = documents[0];
-  const isZineCover = /zine/i.test(document.label) && page === 1;
+  const isZineCover = /zine/i.test(document.label) && (page === 1 || (!!pdf && page === pdf.numPages));
   const step = (delta: number) => { if (pdf) setPage(value => Math.max(1, Math.min(pdf.numPages, value + delta))); };
   useEffect(() => {
     const element = viewport.current;
