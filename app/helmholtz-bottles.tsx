@@ -10,6 +10,13 @@ const bottles = [
   { hz: 250, diameter: 50.8, pairedHz: 245, pairedDiameter: 51.4 },
 ];
 
+function windCursor(diameter: number) {
+  const width = Math.max(14, Math.round(40 * diameter / 142));
+  const height = Math.round(width * 0.9);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 40 36"><path d="M7 12h16c12 0 12-11 4-11-6 0-8 5-6 8M2 19h29c11 0 11-11 4-11-6 0-7 5-5 8M7 26h17c12 0 12 10 4 10-6 0-8-5-6-8" fill="none" stroke="#0034e0" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${Math.round(width * .075)} ${Math.round(height * .5)}, pointer`;
+}
+
 function BottleDrawing() {
   return <svg viewBox="0 0 180 220" aria-hidden="true" fill="none">
     <g className="bottle-drawing" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round">
@@ -100,9 +107,9 @@ export function HelmholtzBottles() {
       {bottles.map(({ hz, diameter, pairedHz, pairedDiameter }) => {
         const largest = Math.max(diameter, pairedDiameter);
         return <div className="helmholtz-pair" key={hz} style={{ "--pair-size": largest / 142 } as CSSProperties}>
-          <div className="helmholtz-upper"><button type="button" className={`helmholtz-bottle${playing.includes(hz) ? " is-blowing" : ""}`} style={{ width: `${diameter / largest * 100}%` }} aria-pressed={playing.includes(hz)} aria-label={`Blow ${hz} Hz resonator`} title={`${hz} Hz · Ø ${diameter} mm`} onClick={() => void blow(hz)}><span>{hz} Hz</span><BottleDrawing /></button></div>
+          <div className="helmholtz-upper"><button type="button" className={`helmholtz-bottle${playing.includes(hz) ? " is-blowing" : ""}`} style={{ width: `${diameter / largest * 100}%`, cursor: windCursor(diameter) }} aria-pressed={playing.includes(hz)} aria-label={`Blow ${hz} Hz resonator`} title={`${hz} Hz · Ø ${diameter} mm`} onClick={() => void blow(hz)}><span>{hz} Hz</span><BottleDrawing /></button></div>
           <button type="button" className={`helmholtz-beat${playing.includes(hz) && playing.includes(pairedHz) ? " is-playing" : ""}`} aria-label={`Play ${hz} and ${pairedHz} Hz, 5 Hz beating`} title={`${hz} + ${pairedHz} Hz · 5 Hz beating`} onClick={() => { void blow(hz, 4.8); void blow(pairedHz, 4.8); }}><svg viewBox="0 0 30 42" aria-hidden="true"><path d="M15 2L9 10L20 18L9 26L20 34L15 40" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg></button>
-          <div className="helmholtz-lower"><button type="button" className={`helmholtz-bottle${playing.includes(pairedHz) ? " is-blowing" : ""}`} style={{ width: `${pairedDiameter / largest * 100}%` }} aria-pressed={playing.includes(pairedHz)} aria-label={`Blow ${pairedHz} Hz resonator`} title={`${pairedHz} Hz · Ø ${pairedDiameter} mm`} onClick={() => void blow(pairedHz)}><BottleDrawing /><span>{pairedHz} Hz</span></button></div>
+          <div className="helmholtz-lower"><button type="button" className={`helmholtz-bottle${playing.includes(pairedHz) ? " is-blowing" : ""}`} style={{ width: `${pairedDiameter / largest * 100}%`, cursor: windCursor(pairedDiameter) }} aria-pressed={playing.includes(pairedHz)} aria-label={`Blow ${pairedHz} Hz resonator`} title={`${pairedHz} Hz · Ø ${pairedDiameter} mm`} onClick={() => void blow(pairedHz)}><BottleDrawing /><span>{pairedHz} Hz</span></button></div>
         </div>;
       })}
       <span className="helmholtz-beat-label">Beating sound<br /><span>Δf = 5 Hz</span></span>
