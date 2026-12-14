@@ -8,6 +8,7 @@ import { MediaLightbox } from "./media-lightbox";
 import { FloatingEyes } from "./floating-eyes";
 import { CeramicMaskInteraction } from "./ceramic-mask-interaction";
 import { PublicationReader } from "./publication-reader";
+import { HelmholtzBottles } from "./helmholtz-bottles";
 
 const displayImage = (src: string) => (optimizedImages as Record<string, string>)[src] ?? src;
 const imageSize = (item: { src: string; width: number; height: number }) => (imageDimensions as Record<string, { width: number; height: number }>)[item.src] ?? item;
@@ -186,6 +187,7 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
             <p>ADDITIONAL WORKS TO FOLLOW.</p>
             <p>© 2026 ALL RIGHTS RESERVED LAST UPDATED 12-08-2026</p>
           </footer>
+          {selectedProject.id === "resonant-field" && !editing && <HelmholtzBottles />}
         </aside>
         <section className="project-stream project-detail-material" aria-label="Project images and captions" tabIndex={0}>
           <header className="project-meta">

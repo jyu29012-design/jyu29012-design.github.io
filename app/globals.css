@@ -1,4 +1,21 @@
 @import "tailwindcss";
+.index-panel:has(.helmholtz-interaction) { display: flex; flex-direction: column; }
+.index-panel:has(.helmholtz-interaction) > .identity, .index-panel:has(.helmholtz-interaction) > .portfolio-index, .index-panel:has(.helmholtz-interaction) > .index-footer { flex-shrink: 0; }
+.helmholtz-interaction { flex: 1 0 240px; min-height: 240px; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 0 8px; margin-top: 14px; }
+.helmholtz-bottles { display: flex; align-items: flex-end; justify-content: space-between; gap: 6px; }
+.helmholtz-bottle { flex: var(--bottle-size) 1 0; min-width: 30px; padding: 0; border: 0; background: transparent; color: #777; cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='32' viewBox='0 0 40 32'%3E%3Cpath d='M3 12h24c9 0 9-10 2-10-4 0-5 3-5 4M3 18h32M3 24h20c10 0 10 7 3 7' fill='none' stroke='%230034e0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 4 16, pointer; }
+.helmholtz-bottle svg { display: block; width: 100%; height: auto; overflow: visible; }
+.helmholtz-bottle > span { display: block; white-space: nowrap; font-size: 9px; line-height: 1.4; margin-top: 6px; }
+.helmholtz-bottle:hover, .helmholtz-bottle.is-blowing, .helmholtz-bottle:focus-visible { color: #0034e0; }
+.helmholtz-bottle:focus-visible { outline: 1px dotted currentColor; outline-offset: 4px; }
+.bottle-breath { opacity: 0; }
+.is-blowing .bottle-breath { animation: bottle-air .5s ease-out infinite; }
+.is-blowing .bottle-drawing { animation: bottle-resonate .14s ease-in-out infinite alternate; transform-origin: 90px 135px; }
+.helmholtz-hint { margin: 16px 0 0; color: #888; font-size: 9px; line-height: 1.4; }
+@keyframes bottle-air { from { opacity: .9; transform: translateX(-9px); } to { opacity: 0; transform: translateX(3px); } }
+@keyframes bottle-resonate { from { transform: rotate(-.4deg); } to { transform: rotate(.4deg); } }
+@media (max-width: 760px) { .helmholtz-interaction { flex-basis: auto; min-height: 150px; max-width: 430px; } }
+@media (prefers-reduced-motion: reduce) { .is-blowing .bottle-drawing, .is-blowing .bottle-breath { animation: none; } .is-blowing .bottle-breath { opacity: 1; } }
 .index-panel:has(.homepage-ceramic) { display: flex; flex-direction: column; padding-bottom: 0; }
 .index-panel:has(.homepage-ceramic) > .identity,
 .index-panel:has(.homepage-ceramic) > .portfolio-index,
