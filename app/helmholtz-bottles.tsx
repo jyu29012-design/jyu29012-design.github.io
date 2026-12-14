@@ -3,12 +3,28 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const bottles = [
-  { hz: 50, diameter: 142 },
-  { hz: 100, diameter: 90.8 },
-  { hz: 150, diameter: 69.8 },
-  { hz: 200, diameter: 53.6 },
-  { hz: 250, diameter: 50.8 },
+  { hz: 50, diameter: 142, pairedHz: 55, pairedDiameter: 133.2 },
+  { hz: 100, diameter: 90.8, pairedHz: 105, pairedDiameter: 88 },
+  { hz: 150, diameter: 69.8, pairedHz: 145, pairedDiameter: 71.8 },
+  { hz: 200, diameter: 53.6, pairedHz: 195, pairedDiameter: 58.6 },
+  { hz: 250, diameter: 50.8, pairedHz: 245, pairedDiameter: 51.4 },
 ];
+
+function BottleDrawing() {
+  return <svg viewBox="0 0 180 220" aria-hidden="true" fill="none">
+    <g className="bottle-drawing" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round">
+      <path d="M79 32V67C44 72 22 99 22 135C22 174 52 203 90 203C128 203 158 174 158 135C158 99 136 72 101 67V32" />
+      <ellipse cx="90" cy="32" rx="11" ry="4" /><ellipse cx="90" cy="32" rx="7" ry="2.2" />
+      <path d="M79 59Q90 65 101 59M24 135C24 112 154 112 156 135M25 148C25 172 155 172 156 148" strokeDasharray="3 4" opacity=".35" />
+      <path d="M28 109C5 120 6 154 59 172L59 160C25 148 18 133 32 122" fill="white" />
+      <path d="M59 160L65 157V169L59 172M28 115C10 127 18 150 59 166" opacity=".5" />
+      <path d="M83 35V60M97 35V60" strokeDasharray="2 3" opacity=".3" />
+    </g>
+    <g className="bottle-breath" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <path d="M40 20H69C85 20 85 3 75 3C66 3 64 10 67 14M30 27H88C104 27 104 9 94 9C85 9 83 16 86 20M40 34H75C91 34 91 52 80 52C71 52 68 45 71 40" />
+    </g>
+  </svg>;
+}
 
 export function HelmholtzBottles() {
   const context = useRef<AudioContext | null>(null);
@@ -28,7 +44,7 @@ export function HelmholtzBottles() {
       document.removeEventListener("visibilitychange", silence);
     };
   }, []);
-  const blow = async (hz: number) => {
+  const blow = async (hz: number, duration = 2.2) => {
     if (playing.includes(hz)) return;
     try {
       const audio = context.current ?? new AudioContext();
@@ -42,10 +58,10 @@ export function HelmholtzBottles() {
       tone.type = "sine";
       tone.frequency.setValueAtTime(hz, now);
       envelope.gain.setValueAtTime(0, now);
-      envelope.gain.linearRampToValueAtTime(0.1, now + 0.14);
-      envelope.gain.setTargetAtTime(0.0001, now + 0.55, 0.38);
+      envelope.gain.linearRampToValueAtTime(duration > 3 ? 0.055 : 0.1, now + 0.14);
+      envelope.gain.setTargetAtTime(0.0001, now + duration - 1.65, 0.38);
       tone.connect(envelope).connect(audio.destination);
-      tone.start(now); tone.stop(now + 2.2);
+      tone.start(now); tone.stop(now + duration);
       const noise = audio.createBuffer(1, Math.ceil(audio.sampleRate * 1.3), audio.sampleRate);
       const samples = noise.getChannelData(0);
       for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
@@ -63,29 +79,20 @@ export function HelmholtzBottles() {
       breath.onended = () => { breath.disconnect(); filter.disconnect(); breathGain.disconnect(); };
       setPlaying(previous => [...previous, hz]);
       clearTimeout(timers.current.get(hz));
-      timers.current.set(hz, setTimeout(() => { if (mounted.current) setPlaying(previous => previous.filter(value => value !== hz)); }, 2200));
+      timers.current.set(hz, setTimeout(() => { if (mounted.current) setPlaying(previous => previous.filter(value => value !== hz)); }, duration * 1000));
     } catch { if (mounted.current) setError(true); }
   };
   return <section className="helmholtz-interaction" aria-label="Interactive Helmholtz resonators">
     <div className="helmholtz-bottles">
-      {bottles.map(({ hz, diameter }) => <button key={hz} type="button" className={`helmholtz-bottle${playing.includes(hz) ? " is-blowing" : ""}`} style={{ "--bottle-size": diameter / 142 } as CSSProperties} aria-pressed={playing.includes(hz)} aria-label={`Blow ${hz} Hz resonator, outer diameter ${diameter} millimetres`} title={`${hz} Hz · Ø ${diameter} mm`} onClick={() => void blow(hz)}>
-        <svg viewBox="0 0 180 220" aria-hidden="true" fill="none">
-          <g className="bottle-drawing" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round">
-            <path d="M79 67V32M101 32V67C136 72 158 99 158 135C158 174 128 203 90 203C52 203 22 174 22 135C22 99 44 72 79 67Z" />
-            <ellipse cx="90" cy="32" rx="11" ry="4" />
-            <ellipse cx="90" cy="32" rx="7" ry="2.2" />
-            <path d="M79 59Q90 65 101 59M24 135C24 112 154 112 156 135M25 148C25 172 155 172 156 148" strokeDasharray="3 4" opacity=".35" />
-            <path d="M29 112C2 122 6 165 59 178V161C27 152 20 133 35 126" />
-            <path d="M59 161L65 158V175L59 178M30 119C10 131 17 155 59 168" opacity=".5" />
-            <path d="M83 29V60M97 29V60" strokeDasharray="2 3" opacity=".3" />
-          </g>
-          <g className="bottle-breath" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
-            <path d="M42 20H80Q89 20 89 27M48 11H73Q82 11 82 17M50 30H72" />
-          </g>
-        </svg>
-        <span>{hz} Hz</span>
-      </button>)}
+      {bottles.map(({ hz, diameter, pairedHz, pairedDiameter }) => {
+        const largest = Math.max(diameter, pairedDiameter);
+        return <div className="helmholtz-pair" key={hz} style={{ "--pair-size": largest / 142 } as CSSProperties}>
+          <div className="helmholtz-upper"><button type="button" className={`helmholtz-bottle${playing.includes(hz) ? " is-blowing" : ""}`} style={{ width: `${diameter / largest * 100}%` }} aria-pressed={playing.includes(hz)} aria-label={`Blow ${hz} Hz resonator`} title={`${hz} Hz · Ø ${diameter} mm`} onClick={() => void blow(hz)}><span>{hz} Hz</span><BottleDrawing /></button></div>
+          <button type="button" className={`helmholtz-beat${playing.includes(hz) && playing.includes(pairedHz) ? " is-playing" : ""}`} aria-label={`Play ${hz} and ${pairedHz} Hz, 5 Hz beating`} title={`${hz} + ${pairedHz} Hz · 5 Hz beating`} onClick={() => { void blow(hz, 4.8); void blow(pairedHz, 4.8); }}><svg viewBox="0 0 30 42" aria-hidden="true"><path d="M15 2L9 10L20 18L9 26L20 34L15 40" fill="none" stroke="currentColor" strokeWidth="1.2" /></svg></button>
+          <div className="helmholtz-lower"><button type="button" className={`helmholtz-bottle${playing.includes(pairedHz) ? " is-blowing" : ""}`} style={{ width: `${pairedDiameter / largest * 100}%` }} aria-pressed={playing.includes(pairedHz)} aria-label={`Blow ${pairedHz} Hz resonator`} title={`${pairedHz} Hz · Ø ${pairedDiameter} mm`} onClick={() => void blow(pairedHz)}><BottleDrawing /><span>{pairedHz} Hz</span></button></div>
+        </div>;
+      })}
     </div>
-    <p className="helmholtz-hint">{error ? "Sound unavailable. Please try again." : "Click to blow · headphones recommended"}</p>
+    <p className="helmholtz-hint">{error ? "Sound unavailable. Please try again." : "Click bottle: tone · click between: 5 Hz beats · headphones recommended"}</p>
   </section>;
 }

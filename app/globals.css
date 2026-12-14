@@ -12,6 +12,19 @@
 .is-blowing .bottle-breath { animation: bottle-air .5s ease-out infinite; }
 .is-blowing .bottle-drawing { animation: bottle-resonate .14s ease-in-out infinite alternate; transform-origin: 90px 135px; }
 .helmholtz-hint { margin: 16px 0 0; color: #888; font-size: 9px; line-height: 1.4; }
+.helmholtz-interaction { flex: 1 0 auto; min-height: 0; }
+.helmholtz-bottles { align-items: stretch; container-type: inline-size; }
+.helmholtz-pair { flex: var(--pair-size) 1 0; min-width: 34px; display: grid; grid-template-rows: calc(42cqw + 20px) 34px calc(42cqw + 20px); justify-items: center; }
+.helmholtz-upper, .helmholtz-lower { width: 100%; display: flex; justify-content: center; }
+.helmholtz-upper { align-items: flex-end; }
+.helmholtz-lower { align-items: flex-start; }
+.helmholtz-pair .helmholtz-bottle { flex: none; }
+.helmholtz-upper .helmholtz-bottle svg { transform: rotate(180deg); }
+.helmholtz-upper .helmholtz-bottle > span { margin: 0 0 6px; }
+.helmholtz-beat { width: 100%; min-height: 34px; padding: 0; border: 0; color: #777; background: transparent; cursor: pointer; }
+.helmholtz-beat svg { display: block; height: 32px; margin: auto; }
+.helmholtz-beat:hover, .helmholtz-beat.is-playing, .helmholtz-beat:focus-visible { color: #0034e0; }
+.helmholtz-bottle { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='36' viewBox='0 0 40 36'%3E%3Cpath d='M7 12h16c12 0 12-11 4-11-6 0-8 5-6 8M2 19h29c11 0 11-11 4-11-6 0-7 5-5 8M7 26h17c12 0 12 10 4 10-6 0-8-5-6-8' fill='none' stroke='%230034e0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 3 18, pointer; }
 @keyframes bottle-air { from { opacity: .9; transform: translateX(-9px); } to { opacity: 0; transform: translateX(3px); } }
 @keyframes bottle-resonate { from { transform: rotate(-.4deg); } to { transform: rotate(.4deg); } }
 @media (max-width: 760px) { .helmholtz-interaction { flex-basis: auto; min-height: 150px; max-width: 430px; } }
