@@ -16,7 +16,7 @@ function BottleDrawing() {
       <path d="M79 32V67C44 72 22 99 22 135C22 174 52 203 90 203C128 203 158 174 158 135C158 99 136 72 101 67V32" />
       <ellipse cx="90" cy="32" rx="11" ry="4" /><ellipse cx="90" cy="32" rx="7" ry="2.2" />
       <path d="M79 59Q90 65 101 59M24 135C24 112 154 112 156 135M25 148C25 172 155 172 156 148" strokeDasharray="3 4" opacity=".35" />
-      <path d="M28 109C5 120 6 154 59 172L59 160C25 148 18 133 32 122" fill="white" />
+      <path d="M28 109C5 120 6 154 59 172L59 160C25 148 18 133 32 122" />
       <path d="M59 160L65 157V169L59 172M28 115C10 127 18 150 59 166" opacity=".5" />
       <path d="M83 35V60M97 35V60" strokeDasharray="2 3" opacity=".3" />
     </g>
@@ -92,6 +92,7 @@ export function HelmholtzBottles() {
           <div className="helmholtz-lower"><button type="button" className={`helmholtz-bottle${playing.includes(pairedHz) ? " is-blowing" : ""}`} style={{ width: `${pairedDiameter / largest * 100}%` }} aria-pressed={playing.includes(pairedHz)} aria-label={`Blow ${pairedHz} Hz resonator`} title={`${pairedHz} Hz · Ø ${pairedDiameter} mm`} onClick={() => void blow(pairedHz)}><BottleDrawing /><span>{pairedHz} Hz</span></button></div>
         </div>;
       })}
+      <span className="helmholtz-beat-label">Beating sound<br /><span>Δf = 5 Hz</span></span>
     </div>
     <p className="helmholtz-hint">{error ? "Sound unavailable. Please try again." : "Click bottle: tone · click between: 5 Hz beats · headphones recommended"}</p>
   </section>;

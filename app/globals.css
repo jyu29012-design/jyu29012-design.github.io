@@ -14,10 +14,16 @@
 .helmholtz-hint { margin: 16px 0 0; color: #888; font-size: 9px; line-height: 1.4; }
 .helmholtz-interaction { flex: 1 0 auto; min-height: 0; }
 .helmholtz-bottles { align-items: stretch; container-type: inline-size; }
+.helmholtz-bottles { position: relative; padding-right: 76px; }
+.helmholtz-beat-label { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 68px; color: #777; font-size: 9px; line-height: 1.5; text-align: left; }
+.helmholtz-beat-label > span { color: #999; font-size: 8px; }
 .helmholtz-pair { flex: var(--pair-size) 1 0; min-width: 34px; display: grid; grid-template-rows: calc(42cqw + 20px) 34px calc(42cqw + 20px); justify-items: center; }
 .helmholtz-upper, .helmholtz-lower { width: 100%; display: flex; justify-content: center; }
 .helmholtz-upper { align-items: flex-end; }
 .helmholtz-lower { align-items: flex-start; }
+.helmholtz-upper, .helmholtz-lower { position: relative; }
+.helmholtz-upper .helmholtz-bottle > span { position: absolute; top: 0; left: 0; width: 100%; }
+.helmholtz-lower .helmholtz-bottle > span { position: absolute; bottom: 0; left: 0; width: 100%; }
 .helmholtz-pair .helmholtz-bottle { flex: none; }
 .helmholtz-upper .helmholtz-bottle svg { transform: rotate(180deg); }
 .helmholtz-upper .helmholtz-bottle > span { margin: 0 0 6px; }
