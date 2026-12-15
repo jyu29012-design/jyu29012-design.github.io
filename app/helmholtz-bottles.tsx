@@ -124,7 +124,7 @@ export function HelmholtzBottles() {
       })}
       <span className="helmholtz-beat-label">Beating sound<br /><span>Δf = 5 Hz</span></span>
     </div>
-    <p className="helmholtz-hint">{error ? "Sound unavailable. Please try again." : "Click bottle: tone · click between: 5 Hz beats · headphones recommended"}</p>
+    {error && <p className="helmholtz-hint" role="status">Sound unavailable. Please try again.</p>}
     </div>
   </section>;
 }
