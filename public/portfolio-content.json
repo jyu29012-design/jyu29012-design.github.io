@@ -146,6 +146,14 @@
           "height": 1080,
           "placement": "full"
         },
+      {
+        "src": "/publications/soft-identity-portfolio.pdf",
+        "kind": "pdf",
+        "alt": "Soft Identity — Portfolio",
+        "width": 960,
+        "height": 540,
+        "placement": "full"
+      },
         {
           "src": "/uploads/912c6c25-8568-4611-885c-cafaf788bed7.jpg",
           "kind": "image",
@@ -644,6 +652,14 @@
     },
     {
       "id": "soft-identity-thesis",
+      "detailStyle": {
+        "--portfolio-detail-body-width": "100%",
+        "--portfolio-detail-title-size": "16px",
+        "--portfolio-detail-meta-size": "10px",
+        "--portfolio-detail-meta-gap": "0px",
+        "--portfolio-detail-body-gap": "20px",
+        "--portfolio-detail-body-leading": "1.2"
+      },
       "number": "7",
       "title": "Soft Identity — Thesis",
       "indexType": "research / publication",

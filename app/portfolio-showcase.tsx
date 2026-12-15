@@ -33,7 +33,7 @@ type Project = {
   detailStyle?: Record<string, string>;
   detailImages?: NonNullable<Project["images"]>;
   images?: Array<{
-    kind?: "image" | "video";
+    kind?: "image" | "video" | "pdf";
     placement?: "auto" | "left" | "right" | "full";
     displayWidth?: number;
     displayAspect?: string;
@@ -204,7 +204,7 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
               if (Number.isInteger(from) && from >= 0 && from < media.length) window.parent.postMessage({type:"detail-reorder", projectId, from, to:index}, "http://localhost:3001");
             }}>
               {editing && <div className="detail-drag-label">拖动排序 · {index + 1}</div>}
-              {item.kind === "video" ? <video src={item.src} width={item.width} height={item.height} style={{ aspectRatio: `${item.width} / ${item.height}` }} controls playsInline preload="none" onDoubleClick={() => { if (!editing) setZoom(item); }} /> : (
+              {item.kind === "pdf" ? <PublicationReader documents={[{ label: item.alt || "Portfolio", src: item.src }]} /> : item.kind === "video" ? <video src={item.src} width={item.width} height={item.height} style={{ aspectRatio: `${item.width} / ${item.height}` }} controls playsInline preload="none" onDoubleClick={() => { if (!editing) setZoom(item); }} /> : (
                 // eslint-disable-next-line @next/next/no-img-element
                 item.src === "/images/resonant-field-detail.jpg" ? (
                   <div style={{ position: "relative", overflow: "hidden", aspectRatio: "1532 / 801" }}>
@@ -212,10 +212,10 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
                   </div>
                 ) : <img src={displayImage(item.src)} alt={item.alt} width={imageSize(item).width} height={imageSize(item).height} loading={index < 2 ? "eager" : "lazy"} decoding="async" fetchPriority={index === 0 ? "high" : "auto"} style={{ aspectRatio: item.displayAspect ?? `auto ${imageSize(item).width} / ${imageSize(item).height}`, objectFit: item.displayAspect ? "cover" : "fill" }} />
               )}
-              <figcaption>
+              {item.kind !== "pdf" && <figcaption>
                 <div className="project-gallery-controls"><span>{selectedProject.number}.{index + 1}</span><span>{String(index + 1).padStart(2, "0")} / {String(media.length).padStart(2, "0")}</span></div>
                 <p className="project-description">{item.alt}</p>
-              </figcaption>
+              </figcaption>}
               {editing && <button className="detail-resize-handle" aria-label="拖动调整宽度" onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); }} onPointerMove={event => {
                 if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
                 const figure = event.currentTarget.closest("figure")!;
@@ -231,7 +231,7 @@ export function PortfolioShowcase({ embedded = false, projectId: initialProjectI
         </section>
       </main>
       </section>
-      {zoom && <MediaLightbox items={media} initialIndex={Math.max(0, media.findIndex(item => item.src === zoom.src))} onClose={() => setZoom(null)} />}
+      {zoom && <MediaLightbox items={media.filter(item => item.kind !== "pdf")} initialIndex={Math.max(0, media.filter(item => item.kind !== "pdf").findIndex(item => item.src === zoom.src))} onClose={() => setZoom(null)} />}
       </div>
     );
   }

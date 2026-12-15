@@ -31,6 +31,12 @@
 .helmholtz-beat svg { display: block; height: 32px; margin: auto; }
 .helmholtz-beat:hover, .helmholtz-beat.is-playing, .helmholtz-beat:focus-visible { color: #0034e0; }
 .helmholtz-bottle { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='36' viewBox='0 0 40 36'%3E%3Cpath d='M7 12h16c12 0 12-11 4-11-6 0-8 5-6 8M2 19h29c11 0 11-11 4-11-6 0-7 5-5 8M7 26h17c12 0 12 10 4 10-6 0-8-5-6-8' fill='none' stroke='%230034e0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 3 18, pointer; }
+.helmholtz-interaction-inner { width: 100%; }
+@media (min-width: 761px) {
+  .mac-portfolio-desktop .index-panel:has(.helmholtz-interaction) { overflow: hidden; }
+  .helmholtz-interaction { position: relative; display: block; flex: 1 1 0; min-height: 0; margin-top: 8px; padding: 0; overflow: hidden; }
+  .helmholtz-interaction-inner { position: absolute; left: 0; bottom: 0; width: 360px; height: 385px; display: flex; flex-direction: column; justify-content: flex-end; transform: scale(var(--resonator-scale, 1)); transform-origin: bottom left; }
+}
 @keyframes bottle-air { from { opacity: .9; transform: translateX(-9px); } to { opacity: 0; transform: translateX(3px); } }
 @keyframes bottle-resonate { from { transform: rotate(-.4deg); } to { transform: rotate(.4deg); } }
 @media (max-width: 760px) { .helmholtz-interaction { flex-basis: auto; min-height: 150px; max-width: 430px; } }

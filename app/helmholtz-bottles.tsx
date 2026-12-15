@@ -52,6 +52,15 @@ export function HelmholtzBottles() {
   const mounted = useRef(true);
   const [playing, setPlaying] = useState<number[]>([]);
   const [error, setError] = useState(false);
+  const frame = useRef<HTMLElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    const resize = new ResizeObserver(() => setScale(Math.max(0, Math.min(1, element.clientWidth / 360, element.clientHeight / 385))));
+    resize.observe(element);
+    return () => resize.disconnect();
+  }, []);
   useEffect(() => {
     mounted.current = true;
     const silence = () => { if (document.hidden) { void context.current?.suspend(); setPlaying([]); } };
@@ -102,7 +111,8 @@ export function HelmholtzBottles() {
       timers.current.set(hz, setTimeout(() => { if (mounted.current) setPlaying(previous => previous.filter(value => value !== hz)); }, duration * 1000));
     } catch { if (mounted.current) setError(true); }
   };
-  return <section className="helmholtz-interaction" aria-label="Interactive Helmholtz resonators">
+  return <section ref={frame} className="helmholtz-interaction" style={{ "--resonator-scale": scale } as CSSProperties} aria-label="Interactive Helmholtz resonators">
+    <div className="helmholtz-interaction-inner">
     <div className="helmholtz-bottles">
       {bottles.map(({ hz, diameter, pairedHz, pairedDiameter }) => {
         const largest = Math.max(diameter, pairedDiameter);
@@ -115,5 +125,6 @@ export function HelmholtzBottles() {
       <span className="helmholtz-beat-label">Beating sound<br /><span>Δf = 5 Hz</span></span>
     </div>
     <p className="helmholtz-hint">{error ? "Sound unavailable. Please try again." : "Click bottle: tone · click between: 5 Hz beats · headphones recommended"}</p>
+    </div>
   </section>;
 }
